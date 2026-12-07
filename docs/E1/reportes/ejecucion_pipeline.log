@@ -1,22 +1,24 @@
-2026-12-07 01:00:28 | INFO    | === Pipeline E1 | run 20261207T010028 ===
-2026-12-07 01:00:28 | INFO    | Bronce: API=1654 registros | CSV legacy=1606 | clima=244 ciudad-día
-2026-12-07 01:00:29 | INFO    | Integración: 2400 posts únicos | 854 ids en ambas fuentes | 832 conflictos de valor | 0 ciudades capturadas distinto al subreddit
-2026-12-07 01:00:29 | INFO    | Puerta de Calidad: 2354 válidos | 46 a cuarentena (cuarentena_20261207T010028.csv) | conservación=True
-2026-12-07 01:00:29 | INFO    |    regla violada · upvote_ratio · upvote_ratio fuera de [0, 1] -> 13 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · score · score fuera de rango [0, 100000] -> 7 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · score · not_nullable -> 7 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · creado_local · not_nullable -> 6 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · creado_local · fecha fuera de la ventana 2026-10-01 a 2026-11-30 -> 5 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · post_id · not_nullable -> 3 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · num_comentarios · num_comentarios fuera de rango [0, 50000] -> 3 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · subreddit · subreddit fuera del alcance del proyecto -> 2 registros
-2026-12-07 01:00:29 | INFO    |    regla violada · ciudad · not_nullable -> 1 registros
-2026-12-07 01:00:29 | INFO    | Faltantes num_comentarios   1.40% | AUC ausencia=0.570 | p={'log_score': 0.7281, 'upvote_ratio': 0.2401, 'longitud_titulo': 0.8749, 'ciudad': 0.628}
-2026-12-07 01:00:29 | INFO    | Faltantes upvote_ratio      4.72% | AUC ausencia=0.978 | p={'log_score': 0.0, 'longitud_titulo': 0.5148, 'fuente': 0.0}
-2026-12-07 01:00:29 | INFO    | Faltantes texto             4.55% | AUC ausencia=0.547 | p={'log_score': 0.5741, 'upvote_ratio': 0.4657, 'longitud_titulo': 0.3162, 'fuente': 0.1326}
-2026-12-07 01:00:30 | INFO    | Atípicos: IQR=53 | Z robusto=39 | IsolationForest=71 | en los 3=34 (se conservan y marcan)
-2026-12-07 01:00:30 | INFO    | Selección de variables: baja varianza=[] | pares |rho|>0.9=[('score', 'score_winsor', np.float64(1.0)), ('score', 'num_comentarios', np.float64(0.907)), ('score_winsor', 'num_comentarios', np.float64(0.907)), ('temp_max_c', 'temp_max_suavizada', np.float64(0.955))]
-2026-12-07 01:00:30 | INFO    | Plata: 2354 filas x 43 columnas -> posts_clima_plata.parquet (contrato estricto OK)
-2026-12-07 01:00:30 | INFO    | Oro: 244 filas ciudad-día | 40 ciudad-semana | reducción 2354 posts -> 244 filas (10.4%)
-2026-12-07 01:00:30 | INFO    | Muestra estratificada: 707 filas (30% por ciudad)
-2026-12-07 01:00:30 | INFO    | === Fin OK en 2.14 s ===
+2026-12-07 01:11:50 | INFO    | === Pipeline E1+E2 | run 20261207T011150 ===
+2026-12-07 01:11:50 | INFO    | Manifiesto Bronce: 9 archivos registrados, huellas SHA-256 verificadas
+2026-12-07 01:11:50 | INFO    | Bronce: API=1654 registros | CSV legacy=1606 | clima=244 ciudad-día
+2026-12-07 01:11:51 | INFO    | Integración: 2400 posts únicos | 854 ids en ambas fuentes | 832 conflictos de valor | 0 ciudades capturadas distinto al subreddit
+2026-12-07 01:11:52 | INFO    | Puerta de Calidad: 2354 válidos | 46 a cuarentena (cuarentena_20261207T011150.csv) | conservación=True
+2026-12-07 01:11:52 | INFO    |    regla violada · upvote_ratio · upvote_ratio fuera de [0, 1] -> 13 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · score · score fuera de rango [0, 100000] -> 7 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · score · not_nullable -> 7 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · creado_local · not_nullable -> 6 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · creado_local · fecha fuera de la ventana 2026-10-01 a 2026-11-30 -> 5 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · post_id · not_nullable -> 3 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · num_comentarios · num_comentarios fuera de rango [0, 50000] -> 3 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · subreddit · subreddit fuera del alcance del proyecto -> 2 registros
+2026-12-07 01:11:52 | INFO    |    regla violada · ciudad · not_nullable -> 1 registros
+2026-12-07 01:11:52 | INFO    | Faltantes num_comentarios   1.40% | AUC ausencia=0.570 | p={'log_score': 0.7281, 'upvote_ratio': 0.2401, 'longitud_titulo': 0.8749, 'ciudad': 0.628}
+2026-12-07 01:11:52 | INFO    | Faltantes upvote_ratio      4.72% | AUC ausencia=0.978 | p={'log_score': 0.0, 'longitud_titulo': 0.5148, 'fuente': 0.0}
+2026-12-07 01:11:52 | INFO    | Faltantes texto             4.55% | AUC ausencia=0.547 | p={'log_score': 0.5741, 'upvote_ratio': 0.4657, 'longitud_titulo': 0.3162, 'fuente': 0.1326}
+2026-12-07 01:11:52 | INFO    | Atípicos: IQR=53 | Z robusto=39 | IsolationForest=71 | en los 3=34 (se conservan y marcan)
+2026-12-07 01:11:52 | INFO    | Selección de variables: baja varianza=[] | pares |rho|>0.9=[('score', 'score_winsor', np.float64(1.0)), ('score', 'num_comentarios', np.float64(0.907)), ('score_winsor', 'num_comentarios', np.float64(0.907)), ('temp_max_c', 'temp_max_suavizada', np.float64(0.955))]
+2026-12-07 01:11:52 | INFO    | Plata: 2354 filas x 50 columnas -> posts_clima_plata.parquet (contrato estricto OK)
+2026-12-07 01:11:53 | INFO    | Geo: 40 municipios x 2 meses | puerta: 80 válidos, 0 cuarentena | celdas compartidas=16 | dist. máx celda=4.2 km
+2026-12-07 01:11:53 | INFO    | Linaje: 17145 referencias Bronce para 380 filas Oro en 5 tablas | verificación OK
+2026-12-07 01:11:56 | INFO    | Oro: {'actividad_clima_ciudad_dia': 244, 'actividad_clima_ciudad_semana': 40, 'clima_municipal_mes': 80, 'clima_metro_mes': 8, 'observatorio_ciudad_mes': 8}
+2026-12-07 01:11:56 | INFO    | === Fin OK en 5.70 s ===

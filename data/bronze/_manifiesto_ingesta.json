@@ -1,0 +1,94 @@
+{
+  "archivos": {
+    "data/bronze/reddit/reddit_api_posts.jsonl": {
+      "fuente": "Reddit Data API (volcado PRAW) · SIMULADO",
+      "licencia": "Reddit Data API Terms",
+      "url": "https://oauth.reddit.com",
+      "fecha_ingesta": "2026-12-07T00:49:40-06:00",
+      "sha256": "5407e40556a50e6f2399bf27a6e0f82f186389ea65e643fcee56ed2a6e22aac2",
+      "bytes": 783881,
+      "lineas": 1654,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/reddit/reddit_export_legacy.csv": {
+      "fuente": "Export herramienta anterior · SIMULADO",
+      "licencia": "Reddit Data API Terms",
+      "url": "n/a",
+      "fecha_ingesta": "2026-12-07T00:49:40-06:00",
+      "sha256": "20fbe3e5acb3e5f4543c99e1b133e5a2ef96d29870d3740e5f47c23d3062b49e",
+      "bytes": 260896,
+      "lineas": 1607,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/clima/openmeteo_colima_2026-10_2026-11.json": {
+      "fuente": "Open-Meteo Historical Weather API",
+      "licencia": "CC BY 4.0",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "fecha_ingesta": "2026-12-07T00:44:10-06:00",
+      "sha256": "7ad6a4791bef4a31bad485f97b9d8b8dcd0bbb83f2fbf70de755cc017c2a6c6f",
+      "bytes": 2609,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/clima/openmeteo_guadalajara_2026-10_2026-11.json": {
+      "fuente": "Open-Meteo Historical Weather API",
+      "licencia": "CC BY 4.0",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "fecha_ingesta": "2026-12-07T00:44:10-06:00",
+      "sha256": "87eab4b5b4fbb1ff67f75811824675cd6c0a983553154154dcb8539d8fbb8195",
+      "bytes": 2595,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/clima/openmeteo_ciudad_de_mexico_2026-10_2026-11.json": {
+      "fuente": "Open-Meteo Historical Weather API",
+      "licencia": "CC BY 4.0",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "fecha_ingesta": "2026-12-07T00:44:10-06:00",
+      "sha256": "6a0bf273eb0b5f0b4778611ab4db2b64728f6e7f9c69d1c66c407fefa3e48a71",
+      "bytes": 2612,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/clima/openmeteo_monterrey_2026-10_2026-11.json": {
+      "fuente": "Open-Meteo Historical Weather API",
+      "licencia": "CC BY 4.0",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "fecha_ingesta": "2026-12-07T00:44:10-06:00",
+      "sha256": "6a7aeb285e8f1d088a9da27b326f756b01f2cb4697ffc0efa6dd8c0812a929bd",
+      "bytes": 2590,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/geo/geoBoundaries-MEX-ADM2_simplified.geojson": {
+      "fuente": "geoBoundaries gbOpen MEX ADM2 (World Bank, municipios 2012)",
+      "licencia": "CC BY 4.0",
+      "url": "https://github.com/wmgeolab/geoBoundaries",
+      "fecha_ingesta": "2026-12-07T01:02:51-06:00",
+      "sha256": "3cb8aca7c2759120817ce7e51407f6aa7f9ee693bc7173c55c9f578c060ca3cd",
+      "bytes": 17217528,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/geo/geoBoundaries-MEX-ADM2-metaData.json": {
+      "fuente": "geoBoundaries (metadatos)",
+      "licencia": "CC BY 4.0",
+      "url": "https://github.com/wmgeolab/geoBoundaries",
+      "fecha_ingesta": "2026-12-07T01:02:51-06:00",
+      "sha256": "901d3702c6c01aa61789e5943702ce0e2a4a569b2d7a4c022ae04779dd2a15cd",
+      "bytes": 850,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    },
+    "data/bronze/clima_municipal/openmeteo_municipios_mensual_2026-10_2026-11.json": {
+      "fuente": "Open-Meteo Historical Weather API (40 municipios)",
+      "licencia": "CC BY 4.0",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "fecha_ingesta": "2026-12-07T01:03:38-06:00",
+      "sha256": "c79a164860f67d2042125424c83f9e66af3e4df13f56d0e87f06f9b2909fb780",
+      "bytes": 36116,
+      "lineas": null,
+      "registrado_en": "2026-12-07T01:07:54-06:00"
+    }
+  }
+}

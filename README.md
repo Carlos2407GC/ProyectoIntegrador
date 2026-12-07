@@ -10,24 +10,32 @@ procesados con una arquitectura de medallón **Bronce → Plata → Oro**.
 | Entrega | Tag | Documentación |
 |---|---|---|
 | E1 · Limpieza estadística y Puerta de Calidad | `e1` | [Ficha técnica](docs/E1/ENTREGA.md) · [Relatoría](docs/relatoria-E1.md) · [Cuaderno](docs/E1/limpieza.ipynb) |
+| E2 · Fuente geoespacial, linaje y ética | `e2` | [Ficha técnica](docs/E2/ENTREGA.md) · [Relatoría](docs/relatoria-E2.md) · [Ética y legalidad](docs/etica-datos.md) · [Mapas](docs/E2/mapas/) · [Rastreo](docs/E2/reportes/ejemplo_rastreo.md) |
 
 ## Ejecución rápida
 
 ```bash
 pip install -r requirements.txt
 cp .env.example .env          # definir PII_SALT (no se versiona)
-python -m src.pipeline        # Bronce -> Plata -> Oro
-python -m pytest -q
+python -m src.pipeline        # Bronce -> Plata -> Oro + linaje + mapas
+python -m pytest -q           # 22 pruebas
+python -m src.linaje <id>     # rastrear una fila de Oro hasta Bronce
 ```
 
 ## Estructura
 
 ```
 src/            código del pipeline (integración, calidad, limpieza, transformación)
-data/bronze     fuentes crudas (Reddit API JSONL, export CSV, Open-Meteo)
+data/bronze     fuentes crudas inmutables + _manifiesto_ingesta.json (SHA-256, fecha de ingesta)
 data/plata      registros limpios y validados
-data/oro        agregados ciudad-día y ciudad-semana
+data/oro        tablas analíticas con id_linaje; data/oro/linaje/ con el detalle Oro -> Bronce
 data/cuarentena registros rechazados con motivo
 docs/           fichas de entrega, relatorías y reportes
 tests/          pruebas automáticas
 ```
+
+## Atribuciones
+
+Datos meteorológicos: [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0). Límites municipales: geoBoundaries
+(Runfola et al., 2020; origen World Bank), CC BY 4.0. Los datos de Reddit de este repositorio son **simulados**
+(ver [docs/etica-datos.md](docs/etica-datos.md)).

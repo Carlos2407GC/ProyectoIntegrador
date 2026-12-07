@@ -85,6 +85,14 @@ esquema_plata = pa.DataFrameSchema(
         "nivel_temperatura": pa.Column(str, pa.Check.isin(["fresco", "templado", "caluroso", "muy caluroso"])),
         "nivel_lluvia": pa.Column(str, pa.Check.isin(["seco", "ligera", "moderada", "fuerte"])),
         "nivel_popularidad": pa.Column(str, pa.Check.isin(["baja", "media", "alta", "viral"])),
+        # ---- linaje (E2)
+        "bronce_archivo": pa.Column(str, pa.Check.str_startswith("data/bronze/")),
+        "bronce_linea": pa.Column("int64", pa.Check.ge(1)),
+        "bronce_refs": pa.Column(str, pa.Check.str_startswith("[")),
+        "clima_bronce_archivo": pa.Column(str, pa.Check.str_startswith("data/bronze/")),
+        "clima_bronce_posicion": pa.Column("int64", pa.Check.ge(0)),
+        "fecha_ingesta": pa.Column(str, pa.Check.str_matches(r"^\d{4}-\d{2}-\d{2}T")),
+        "id_ejecucion": pa.Column(str),
     },
     strict=True, coerce=False, name="contrato_plata",
 )

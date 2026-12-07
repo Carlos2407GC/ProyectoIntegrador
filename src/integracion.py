@@ -21,6 +21,12 @@ COLUMNAS = ["post_id", "fuente", "capturado_en", "subreddit", "ciudad", "autor_h
             "titulo", "texto", "score", "upvote_ratio", "num_comentarios", "flair"]
 
 
+def _rel(ruta) -> str:
+    """Ruta relativa a la raíz del repo (identificador estable del archivo Bronce)."""
+    from pathlib import Path
+    return Path(ruta).resolve().relative_to(C.RAIZ).as_posix()
+
+
 def _sin_acentos(s: str) -> str:
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
 
@@ -90,11 +96,13 @@ def limpiar_texto(s):
 def leer_api(ruta=None) -> pd.DataFrame:
     ruta = ruta or C.BRONZE / "reddit" / "reddit_api_posts.jsonl"
     filas = []
+    rel = _rel(ruta)
     with open(ruta, encoding="utf-8") as f:
-        for linea in f:
+        for n_linea, linea in enumerate(f, start=1):
             r = json.loads(linea)
             d = r["data"]
             filas.append({
+                "bronce_archivo": rel, "bronce_linea": n_linea,
                 "post_id": d.get("id"), "fuente": "api", "capturado_en": r.get("_capturado_en"),
                 "subreddit": d.get("subreddit"), "autor": d.get("author"),
                 "creado_utc": d.get("created_utc"), "titulo": d.get("title"), "texto": d.get("selftext"),
@@ -115,6 +123,7 @@ def leer_legacy(ruta=None) -> pd.DataFrame:
     ruta = ruta or C.BRONZE / "reddit" / "reddit_export_legacy.csv"
     raw = pd.read_csv(ruta, dtype=str, keep_default_na=False)
     df = pd.DataFrame({
+        "bronce_archivo": _rel(ruta), "bronce_linea": raw.index + 2,      # +1 encabezado, +1 base 1
         "post_id": raw["ID_Post"].replace("", np.nan), "fuente": "legacy_csv",
         "subreddit": raw["Comunidad"].map(normalizar_subreddit), "autor": raw["Usuario"],
         # fecha en texto local dd/mm/aaaa; las fechas imposibles quedan NaT (se documentan en cuarentena)
@@ -149,6 +158,8 @@ def leer_clima(carpeta=None) -> pd.DataFrame:
                                             "windspeed_10m_max": "viento_max_kmh"})
         t["ciudad"] = nombres[slug]
         t["fecha"] = pd.to_datetime(t["fecha"])
+        t["clima_bronce_archivo"] = _rel(f)
+        t["clima_bronce_posicion"] = t.index            # índice dentro de los arreglos daily
         tablas.append(t)
     return pd.concat(tablas, ignore_index=True)
 
@@ -162,7 +173,7 @@ def integrar(api: pd.DataFrame, legacy: pd.DataFrame):
     la versión ganadora trae vacíos se completan con la otra fuente (coalesce).
     Devuelve (posts_integrados, tabla_de_conflictos).
     """
-    comunes = ["post_id", "fuente", "capturado_en", "subreddit", "ciudad", "autor", "creado_local",
+    comunes = ["bronce_archivo", "bronce_linea", "post_id", "fuente", "capturado_en", "subreddit", "ciudad", "autor", "creado_local",
                "titulo", "texto", "score", "upvote_ratio", "num_comentarios", "flair"]
     extras = ["fecha_texto_original", "votos_texto_original", "conflicto_ciudad"]
     todo = pd.concat([api[comunes], legacy[comunes + extras]], ignore_index=True)
@@ -190,9 +201,17 @@ def integrar(api: pd.DataFrame, legacy: pd.DataFrame):
     con_id = orden[orden["post_id"].notna()]
     ganador = con_id.groupby("post_id", as_index=False).first()      # first() = primer valor no nulo -> coalesce
     fuentes = con_id.groupby("post_id")["fuente"].agg(lambda s: "+".join(sorted(set(s))))
+    # linaje: el registro ganador conserva su propia referencia y la lista de todas las que contribuyeron
+    con_id = con_id.assign(_ref=con_id["bronce_archivo"] + ":" + con_id["bronce_linea"].astype(str))
+    refs = con_id.groupby("post_id")["_ref"].agg(lambda s: json.dumps(list(s)))
+    ref_ganador = con_id.groupby("post_id")[["bronce_archivo", "bronce_linea"]].first()
     ganador["fuentes_origen"] = ganador["post_id"].map(fuentes)
     ganador["fuente"] = con_id.groupby("post_id")["fuente"].first().reindex(ganador["post_id"]).values
-    sin_id = sin_id.assign(fuentes_origen=sin_id["fuente"])
+    ganador["bronce_archivo"] = ref_ganador["bronce_archivo"].reindex(ganador["post_id"]).values
+    ganador["bronce_linea"] = ref_ganador["bronce_linea"].reindex(ganador["post_id"]).values
+    ganador["bronce_refs"] = refs.reindex(ganador["post_id"]).values
+    sin_id = sin_id.assign(fuentes_origen=sin_id["fuente"],
+                           bronce_refs=(sin_id["bronce_archivo"] + ":" + sin_id["bronce_linea"].astype(str)).map(lambda r: json.dumps([r])))
     posts = pd.concat([ganador, sin_id], ignore_index=True)
     posts["autor_hash"] = posts["autor"].map(seudonimizar)
     posts = posts.drop(columns=["autor", "prioridad"])

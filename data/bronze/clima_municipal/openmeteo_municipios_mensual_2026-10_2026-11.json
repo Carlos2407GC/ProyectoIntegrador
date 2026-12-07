@@ -1,0 +1,1690 @@
+{
+ "fuente": "Open-Meteo Historical Weather API (ERA5/ERA5-Land reanálisis)",
+ "licencia": "CC BY 4.0",
+ "url_solicitud": "https://archive-api.open-meteo.com/v1/archive?latitude=19.0958,19.3950,19.1760,19.3385,19.3263,20.4243,20.6784,20.4030,20.4857,20.5402,20.4821,20.5971,20.6187,20.7915,20.6416,19.4862,19.5192,19.4304,19.3958,19.4323,19.3401,19.1972,19.2380,19.2743,19.3799,19.4330,19.3176,19.3194,19.3261,19.2672,19.1323,25.5809,25.7361,25.6083,25.6789,25.8380,25.6529,25.7845,25.8047,25.6367&longitude=-103.6543,-103.7834,-103.9239,-103.5812,-103.9259,-103.6012,-103.3354,-103.2054,-103.1504,-103.2425,-103.4001,-103.3384,-103.2224,-103.4908,-103.0516,-99.1842,-99.1447,-99.1993,-99.0952,-99.0880,-99.0455,-99.2170,-99.0821,-99.2642,-99.1633,-99.1484,-99.2785,-99.3230,-99.1496,-99.0038,-99.0592,-100.5178,-100.2666,-100.1565,-100.1984,-100.3542,-100.3735,-100.1849,-100.6394,-100.2943&start_date=2026-10-01&end_date=2026-11-30&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=America%2FMexico_City",
+ "metodo": "GET (una solicitud multi-punto, 40 ubicaciones)",
+ "extraido_en": "2026-12-07T07:03:38Z",
+ "nota": "Resumen mensual calculado en el momento de la extracción a partir de la respuesta diaria (src/extraccion/extraer_clima_municipal.py).",
+ "registros": [
+  {
+   "shapeID": "50627088B47907092422730",
+   "municipio": "Colima",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.0958,
+    -103.6543
+   ],
+   "celda_grid": [
+    19.0861,
+    -103.6821
+   ],
+   "elevacion_m": 997.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.6,
+   "temp_min_media_c": 18.1,
+   "lluvia_total_mm": 282.5,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.0,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B47907092422730",
+   "municipio": "Colima",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.0958,
+    -103.6543
+   ],
+   "celda_grid": [
+    19.0861,
+    -103.6821
+   ],
+   "elevacion_m": 997.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 26.3,
+   "temp_min_media_c": 17.2,
+   "lluvia_total_mm": 105.9,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.9,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B21346817666237",
+   "municipio": "Comala",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.395,
+    -103.7834
+   ],
+   "celda_grid": [
+    19.3673,
+    -103.8256
+   ],
+   "elevacion_m": 800.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 26.3,
+   "temp_min_media_c": 18.8,
+   "lluvia_total_mm": 254.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.1,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B21346817666237",
+   "municipio": "Comala",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.395,
+    -103.7834
+   ],
+   "celda_grid": [
+    19.3673,
+    -103.8256
+   ],
+   "elevacion_m": 800.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 26.6,
+   "temp_min_media_c": 17.0,
+   "lluvia_total_mm": 124.9,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.4,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B5887634213656",
+   "municipio": "Coquimatlán",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.176,
+    -103.9239
+   ],
+   "celda_grid": [
+    19.1564,
+    -103.8735
+   ],
+   "elevacion_m": 266.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 30.2,
+   "temp_min_media_c": 23.0,
+   "lluvia_total_mm": 291.6,
+   "dias_calor_30c": 24,
+   "temp_max_absoluta_c": 33.5,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B5887634213656",
+   "municipio": "Coquimatlán",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.176,
+    -103.9239
+   ],
+   "celda_grid": [
+    19.1564,
+    -103.8735
+   ],
+   "elevacion_m": 266.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 30.8,
+   "temp_min_media_c": 21.8,
+   "lluvia_total_mm": 116.8,
+   "dias_calor_30c": 24,
+   "temp_max_absoluta_c": 33.7,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B85781169785703",
+   "municipio": "Cuauhtémoc",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.3385,
+    -103.5812
+   ],
+   "celda_grid": [
+    19.3673,
+    -103.558
+   ],
+   "elevacion_m": 1000.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.5,
+   "temp_min_media_c": 19.4,
+   "lluvia_total_mm": 213.9,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.6,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B85781169785703",
+   "municipio": "Cuauhtémoc",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.3385,
+    -103.5812
+   ],
+   "celda_grid": [
+    19.3673,
+    -103.558
+   ],
+   "elevacion_m": 1000.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 25.4,
+   "temp_min_media_c": 17.9,
+   "lluvia_total_mm": 116.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.3,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B49259449060306",
+   "municipio": "Villa de Álvarez",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.3263,
+    -103.9259
+   ],
+   "celda_grid": [
+    19.297,
+    -103.901
+   ],
+   "elevacion_m": 753.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 27.7,
+   "temp_min_media_c": 20.1,
+   "lluvia_total_mm": 338.4,
+   "dias_calor_30c": 2,
+   "temp_max_absoluta_c": 30.5,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B49259449060306",
+   "municipio": "Villa de Álvarez",
+   "zona_metro": "Colima",
+   "punto_consulta": [
+    19.3263,
+    -103.9259
+   ],
+   "celda_grid": [
+    19.297,
+    -103.901
+   ],
+   "elevacion_m": 753.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 27.9,
+   "temp_min_media_c": 18.6,
+   "lluvia_total_mm": 152.4,
+   "dias_calor_30c": 3,
+   "temp_max_absoluta_c": 30.5,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B47037600563215",
+   "municipio": "Acatlán de Juárez",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.4243,
+    -103.6012
+   ],
+   "celda_grid": [
+    20.4218,
+    -103.5815
+   ],
+   "elevacion_m": 1358.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 27.2,
+   "temp_min_media_c": 16.7,
+   "lluvia_total_mm": 162.5,
+   "dias_calor_30c": 2,
+   "temp_max_absoluta_c": 30.8,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B47037600563215",
+   "municipio": "Acatlán de Juárez",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.4243,
+    -103.6012
+   ],
+   "celda_grid": [
+    20.4218,
+    -103.5815
+   ],
+   "elevacion_m": 1358.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 26.7,
+   "temp_min_media_c": 14.4,
+   "lluvia_total_mm": 63.8,
+   "dias_calor_30c": 2,
+   "temp_max_absoluta_c": 30.2,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B82139506900234",
+   "municipio": "Guadalajara",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.6784,
+    -103.3354
+   ],
+   "celda_grid": [
+    20.703,
+    -103.3636
+   ],
+   "elevacion_m": 1543.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.5,
+   "temp_min_media_c": 16.1,
+   "lluvia_total_mm": 141.4,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.0,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B82139506900234",
+   "municipio": "Guadalajara",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.6784,
+    -103.3354
+   ],
+   "celda_grid": [
+    20.703,
+    -103.3636
+   ],
+   "elevacion_m": 1543.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 25.1,
+   "temp_min_media_c": 14.3,
+   "lluvia_total_mm": 68.3,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.1,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B58115544909485",
+   "municipio": "Ixtlahuacán de los Membrillos",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.403,
+    -103.2054
+   ],
+   "celda_grid": [
+    20.4218,
+    -103.2193
+   ],
+   "elevacion_m": 1532.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 24.3,
+   "temp_min_media_c": 15.1,
+   "lluvia_total_mm": 186.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 27.3,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B58115544909485",
+   "municipio": "Ixtlahuacán de los Membrillos",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.403,
+    -103.2054
+   ],
+   "celda_grid": [
+    20.4218,
+    -103.2193
+   ],
+   "elevacion_m": 1532.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 24.8,
+   "temp_min_media_c": 13.1,
+   "lluvia_total_mm": 71.3,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.8,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B972054417519",
+   "municipio": "Juanacatlán",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.4857,
+    -103.1504
+   ],
+   "celda_grid": [
+    20.4921,
+    -103.142
+   ],
+   "elevacion_m": 1576.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.2,
+   "temp_min_media_c": 14.6,
+   "lluvia_total_mm": 184.3,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 27.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B972054417519",
+   "municipio": "Juanacatlán",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.4857,
+    -103.1504
+   ],
+   "celda_grid": [
+    20.4921,
+    -103.142
+   ],
+   "elevacion_m": 1576.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 25.0,
+   "temp_min_media_c": 12.3,
+   "lluvia_total_mm": 69.0,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.4,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B25488559154572",
+   "municipio": "El Salto",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.5402,
+    -103.2425
+   ],
+   "celda_grid": [
+    20.5624,
+    -103.246
+   ],
+   "elevacion_m": 1542.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 26.0,
+   "temp_min_media_c": 15.9,
+   "lluvia_total_mm": 157.4,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B25488559154572",
+   "municipio": "El Salto",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.5402,
+    -103.2425
+   ],
+   "celda_grid": [
+    20.5624,
+    -103.246
+   ],
+   "elevacion_m": 1542.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 25.9,
+   "temp_min_media_c": 13.7,
+   "lluvia_total_mm": 70.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.7,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B44969093243070",
+   "municipio": "Tlajomulco de Zúñiga",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.4821,
+    -103.4001
+   ],
+   "celda_grid": [
+    20.4921,
+    -103.4139
+   ],
+   "elevacion_m": 1550.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.2,
+   "temp_min_media_c": 15.8,
+   "lluvia_total_mm": 171.4,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 27.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B44969093243070",
+   "municipio": "Tlajomulco de Zúñiga",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.4821,
+    -103.4001
+   ],
+   "celda_grid": [
+    20.4921,
+    -103.4139
+   ],
+   "elevacion_m": 1550.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 25.5,
+   "temp_min_media_c": 14.0,
+   "lluvia_total_mm": 78.2,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.0,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B40008618856447",
+   "municipio": "San Pedro Tlaquepaque",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.5971,
+    -103.3384
+   ],
+   "celda_grid": [
+    20.5624,
+    -103.3367
+   ],
+   "elevacion_m": 1557.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.3,
+   "temp_min_media_c": 16.1,
+   "lluvia_total_mm": 152.0,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.8,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B40008618856447",
+   "municipio": "San Pedro Tlaquepaque",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.5971,
+    -103.3384
+   ],
+   "celda_grid": [
+    20.5624,
+    -103.3367
+   ],
+   "elevacion_m": 1557.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 25.5,
+   "temp_min_media_c": 14.4,
+   "lluvia_total_mm": 76.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.5,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B51379954961865",
+   "municipio": "Tonalá",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.6187,
+    -103.2224
+   ],
+   "celda_grid": [
+    20.6327,
+    -103.1685
+   ],
+   "elevacion_m": 1575.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.6,
+   "temp_min_media_c": 15.1,
+   "lluvia_total_mm": 168.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.7,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B51379954961865",
+   "municipio": "Tonalá",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.6187,
+    -103.2224
+   ],
+   "celda_grid": [
+    20.6327,
+    -103.1685
+   ],
+   "elevacion_m": 1575.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 24.8,
+   "temp_min_media_c": 12.5,
+   "lluvia_total_mm": 63.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.2,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B32586146432484",
+   "municipio": "Zapopan",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.7915,
+    -103.4908
+   ],
+   "celda_grid": [
+    20.7733,
+    -103.4681
+   ],
+   "elevacion_m": 1589.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.0,
+   "temp_min_media_c": 15.4,
+   "lluvia_total_mm": 168.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B32586146432484",
+   "municipio": "Zapopan",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.7915,
+    -103.4908
+   ],
+   "celda_grid": [
+    20.7733,
+    -103.4681
+   ],
+   "elevacion_m": 1589.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 24.3,
+   "temp_min_media_c": 14.0,
+   "lluvia_total_mm": 62.5,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 27.9,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B58634544896561",
+   "municipio": "Zapotlanejo",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.6416,
+    -103.0516
+   ],
+   "celda_grid": [
+    20.6327,
+    -103.0777
+   ],
+   "elevacion_m": 1537.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.2,
+   "temp_min_media_c": 15.1,
+   "lluvia_total_mm": 152.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.3,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B58634544896561",
+   "municipio": "Zapotlanejo",
+   "zona_metro": "Guadalajara",
+   "punto_consulta": [
+    20.6416,
+    -103.0516
+   ],
+   "celda_grid": [
+    20.6327,
+    -103.0777
+   ],
+   "elevacion_m": 1537.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 24.5,
+   "temp_min_media_c": 13.1,
+   "lluvia_total_mm": 66.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 27.8,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B15179175127697",
+   "municipio": "Azcapotzalco",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.4862,
+    -99.1842
+   ],
+   "celda_grid": [
+    19.5079,
+    -99.2056
+   ],
+   "elevacion_m": 2244.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 21.6,
+   "temp_min_media_c": 12.6,
+   "lluvia_total_mm": 209.2,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.0,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B15179175127697",
+   "municipio": "Azcapotzalco",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.4862,
+    -99.1842
+   ],
+   "celda_grid": [
+    19.5079,
+    -99.2056
+   ],
+   "elevacion_m": 2244.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.3,
+   "temp_min_media_c": 10.4,
+   "lluvia_total_mm": 88.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.5,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B27895392643448",
+   "municipio": "Gustavo A. Madero",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.5192,
+    -99.1447
+   ],
+   "celda_grid": [
+    19.5079,
+    -99.1162
+   ],
+   "elevacion_m": 2244.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 21.8,
+   "temp_min_media_c": 12.4,
+   "lluvia_total_mm": 208.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.6,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B27895392643448",
+   "municipio": "Gustavo A. Madero",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.5192,
+    -99.1447
+   ],
+   "celda_grid": [
+    19.5079,
+    -99.1162
+   ],
+   "elevacion_m": 2244.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.4,
+   "temp_min_media_c": 10.5,
+   "lluvia_total_mm": 90.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.7,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B27674873291342",
+   "municipio": "Miguel Hidalgo",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.4304,
+    -99.1993
+   ],
+   "celda_grid": [
+    19.4376,
+    -99.1964
+   ],
+   "elevacion_m": 2264.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 21.5,
+   "temp_min_media_c": 12.5,
+   "lluvia_total_mm": 226.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.1,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B27674873291342",
+   "municipio": "Miguel Hidalgo",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.4304,
+    -99.1993
+   ],
+   "celda_grid": [
+    19.4376,
+    -99.1964
+   ],
+   "elevacion_m": 2264.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.1,
+   "temp_min_media_c": 10.0,
+   "lluvia_total_mm": 107.9,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.9,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B64976182761554",
+   "municipio": "Iztacalco",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3958,
+    -99.0952
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.0981
+   ],
+   "elevacion_m": 2236.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 22.6,
+   "temp_min_media_c": 13.9,
+   "lluvia_total_mm": 256.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B64976182761554",
+   "municipio": "Iztacalco",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3958,
+    -99.0952
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.0981
+   ],
+   "elevacion_m": 2236.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 22.1,
+   "temp_min_media_c": 11.6,
+   "lluvia_total_mm": 101.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.4,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B79024573117957",
+   "municipio": "Venustiano Carranza",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.4323,
+    -99.088
+   ],
+   "celda_grid": [
+    19.4376,
+    -99.1072
+   ],
+   "elevacion_m": 2224.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 22.3,
+   "temp_min_media_c": 13.1,
+   "lluvia_total_mm": 225.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B79024573117957",
+   "municipio": "Venustiano Carranza",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.4323,
+    -99.088
+   ],
+   "celda_grid": [
+    19.4376,
+    -99.1072
+   ],
+   "elevacion_m": 2224.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.7,
+   "temp_min_media_c": 11.1,
+   "lluvia_total_mm": 97.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.7,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B81383343299942",
+   "municipio": "Iztapalapa",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3401,
+    -99.0455
+   ],
+   "celda_grid": [
+    19.297,
+    -99.0891
+   ],
+   "elevacion_m": 2241.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 21.7,
+   "temp_min_media_c": 13.3,
+   "lluvia_total_mm": 268.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 24.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B81383343299942",
+   "municipio": "Iztapalapa",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3401,
+    -99.0455
+   ],
+   "celda_grid": [
+    19.297,
+    -99.0891
+   ],
+   "elevacion_m": 2241.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.5,
+   "temp_min_media_c": 10.7,
+   "lluvia_total_mm": 108.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.1,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B11005238011149",
+   "municipio": "Tlalpan",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.1972,
+    -99.217
+   ],
+   "celda_grid": [
+    19.2267,
+    -99.2581
+   ],
+   "elevacion_m": 3258.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 15.5,
+   "temp_min_media_c": 6.9,
+   "lluvia_total_mm": 189.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 18.8,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B11005238011149",
+   "municipio": "Tlalpan",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.1972,
+    -99.217
+   ],
+   "celda_grid": [
+    19.2267,
+    -99.2581
+   ],
+   "elevacion_m": 3258.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 15.3,
+   "temp_min_media_c": 4.3,
+   "lluvia_total_mm": 133.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 18.4,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B56641992702600",
+   "municipio": "Xochimilco",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.238,
+    -99.0821
+   ],
+   "celda_grid": [
+    19.297,
+    -99.0891
+   ],
+   "elevacion_m": 2390.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 20.7,
+   "temp_min_media_c": 12.3,
+   "lluvia_total_mm": 268.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 23.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B56641992702600",
+   "municipio": "Xochimilco",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.238,
+    -99.0821
+   ],
+   "celda_grid": [
+    19.297,
+    -99.0891
+   ],
+   "elevacion_m": 2390.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 20.6,
+   "temp_min_media_c": 9.8,
+   "lluvia_total_mm": 108.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 24.1,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B92108463295960",
+   "municipio": "La Magdalena Contreras",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.2743,
+    -99.2642
+   ],
+   "celda_grid": [
+    19.297,
+    -99.2673
+   ],
+   "elevacion_m": 3026.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 16.0,
+   "temp_min_media_c": 7.7,
+   "lluvia_total_mm": 229.4,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 18.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B92108463295960",
+   "municipio": "La Magdalena Contreras",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.2743,
+    -99.2642
+   ],
+   "celda_grid": [
+    19.297,
+    -99.2673
+   ],
+   "elevacion_m": 3026.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 15.7,
+   "temp_min_media_c": 4.8,
+   "lluvia_total_mm": 138.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 18.9,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B57941954628474",
+   "municipio": "Benito Juárez",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3799,
+    -99.1633
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.1873
+   ],
+   "elevacion_m": 2243.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 21.1,
+   "temp_min_media_c": 12.6,
+   "lluvia_total_mm": 227.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 24.2,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B57941954628474",
+   "municipio": "Benito Juárez",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3799,
+    -99.1633
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.1873
+   ],
+   "elevacion_m": 2243.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 20.8,
+   "temp_min_media_c": 10.1,
+   "lluvia_total_mm": 119.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.2,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B31527020598056",
+   "municipio": "Cuauhtémoc",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.433,
+    -99.1484
+   ],
+   "celda_grid": [
+    19.4376,
+    -99.1072
+   ],
+   "elevacion_m": 2238.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 22.3,
+   "temp_min_media_c": 13.1,
+   "lluvia_total_mm": 225.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B31527020598056",
+   "municipio": "Cuauhtémoc",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.433,
+    -99.1484
+   ],
+   "celda_grid": [
+    19.4376,
+    -99.1072
+   ],
+   "elevacion_m": 2238.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.7,
+   "temp_min_media_c": 11.1,
+   "lluvia_total_mm": 97.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.7,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B40867789831211",
+   "municipio": "Álvaro Obregón",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3176,
+    -99.2785
+   ],
+   "celda_grid": [
+    19.297,
+    -99.2673
+   ],
+   "elevacion_m": 2919.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 17.0,
+   "temp_min_media_c": 8.7,
+   "lluvia_total_mm": 229.4,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 19.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B40867789831211",
+   "municipio": "Álvaro Obregón",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3176,
+    -99.2785
+   ],
+   "celda_grid": [
+    19.297,
+    -99.2673
+   ],
+   "elevacion_m": 2919.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 16.7,
+   "temp_min_media_c": 5.8,
+   "lluvia_total_mm": 138.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 19.9,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B46057662043676",
+   "municipio": "Cuajimalpa de Morelos",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3194,
+    -99.323
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.3657
+   ],
+   "elevacion_m": 2951.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 16.8,
+   "temp_min_media_c": 7.6,
+   "lluvia_total_mm": 266.5,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 19.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B46057662043676",
+   "municipio": "Cuajimalpa de Morelos",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3194,
+    -99.323
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.3657
+   ],
+   "elevacion_m": 2951.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 16.6,
+   "temp_min_media_c": 4.3,
+   "lluvia_total_mm": 89.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 19.8,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B91322923127340",
+   "municipio": "Coyoacán",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3261,
+    -99.1496
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.1873
+   ],
+   "elevacion_m": 2249.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 21.3,
+   "temp_min_media_c": 12.9,
+   "lluvia_total_mm": 227.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 24.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B91322923127340",
+   "municipio": "Coyoacán",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.3261,
+    -99.1496
+   ],
+   "celda_grid": [
+    19.3673,
+    -99.1873
+   ],
+   "elevacion_m": 2249.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.0,
+   "temp_min_media_c": 10.3,
+   "lluvia_total_mm": 119.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.5,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B16651448707811",
+   "municipio": "Tláhuac",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.2672,
+    -99.0038
+   ],
+   "celda_grid": [
+    19.297,
+    -99.0
+   ],
+   "elevacion_m": 2236.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 22.3,
+   "temp_min_media_c": 13.5,
+   "lluvia_total_mm": 186.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.5,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B16651448707811",
+   "municipio": "Tláhuac",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.2672,
+    -99.0038
+   ],
+   "celda_grid": [
+    19.297,
+    -99.0
+   ],
+   "elevacion_m": 2236.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 22.2,
+   "temp_min_media_c": 10.7,
+   "lluvia_total_mm": 99.8,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 26.1,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B10740094064214",
+   "municipio": "Milpa Alta",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.1323,
+    -99.0592
+   ],
+   "celda_grid": [
+    19.1564,
+    -99.0711
+   ],
+   "elevacion_m": 3054.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 16.0,
+   "temp_min_media_c": 7.5,
+   "lluvia_total_mm": 333.2,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 18.4,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B10740094064214",
+   "municipio": "Milpa Alta",
+   "zona_metro": "Ciudad de México",
+   "punto_consulta": [
+    19.1323,
+    -99.0592
+   ],
+   "celda_grid": [
+    19.1564,
+    -99.0711
+   ],
+   "elevacion_m": 3054.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 15.4,
+   "temp_min_media_c": 5.1,
+   "lluvia_total_mm": 115.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 19.0,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B93737583284757",
+   "municipio": "Santa Catarina",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.5809,
+    -100.5178
+   ],
+   "celda_grid": [
+    25.6239,
+    -100.5652
+   ],
+   "elevacion_m": 1574.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 19.9,
+   "temp_min_media_c": 13.8,
+   "lluvia_total_mm": 248.9,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.5,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B93737583284757",
+   "municipio": "Santa Catarina",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.5809,
+    -100.5178
+   ],
+   "celda_grid": [
+    25.6239,
+    -100.5652
+   ],
+   "elevacion_m": 1574.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 17.3,
+   "temp_min_media_c": 10.3,
+   "lluvia_total_mm": 29.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 25.4,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B83196727930026",
+   "municipio": "San Nicolás de los Garza",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.7361,
+    -100.2666
+   ],
+   "celda_grid": [
+    25.7645,
+    -100.2941
+   ],
+   "elevacion_m": 493.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 26.5,
+   "temp_min_media_c": 19.3,
+   "lluvia_total_mm": 254.5,
+   "dias_calor_30c": 4,
+   "temp_max_absoluta_c": 33.2,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B83196727930026",
+   "municipio": "San Nicolás de los Garza",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.7361,
+    -100.2666
+   ],
+   "celda_grid": [
+    25.7645,
+    -100.2941
+   ],
+   "elevacion_m": 493.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 22.3,
+   "temp_min_media_c": 14.5,
+   "lluvia_total_mm": 20.5,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.3,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B92214080906145",
+   "municipio": "Juárez",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6083,
+    -100.1565
+   ],
+   "celda_grid": [
+    25.6239,
+    -100.1739
+   ],
+   "elevacion_m": 481.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.7,
+   "temp_min_media_c": 18.8,
+   "lluvia_total_mm": 185.2,
+   "dias_calor_30c": 2,
+   "temp_max_absoluta_c": 32.8,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B92214080906145",
+   "municipio": "Juárez",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6083,
+    -100.1565
+   ],
+   "celda_grid": [
+    25.6239,
+    -100.1739
+   ],
+   "elevacion_m": 481.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.7,
+   "temp_min_media_c": 14.1,
+   "lluvia_total_mm": 29.6,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.6,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B2600524560813",
+   "municipio": "Guadalupe",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6789,
+    -100.1984
+   ],
+   "celda_grid": [
+    25.6942,
+    -100.185
+   ],
+   "elevacion_m": 461.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 26.2,
+   "temp_min_media_c": 19.2,
+   "lluvia_total_mm": 215.7,
+   "dias_calor_30c": 2,
+   "temp_max_absoluta_c": 34.3,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B2600524560813",
+   "municipio": "Guadalupe",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6789,
+    -100.1984
+   ],
+   "celda_grid": [
+    25.6942,
+    -100.185
+   ],
+   "elevacion_m": 461.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 22.1,
+   "temp_min_media_c": 14.5,
+   "lluvia_total_mm": 20.7,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.0,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B66612290562177",
+   "municipio": "General Escobedo",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.838,
+    -100.3542
+   ],
+   "celda_grid": [
+    25.8348,
+    -100.3054
+   ],
+   "elevacion_m": 521.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 26.2,
+   "temp_min_media_c": 19.2,
+   "lluvia_total_mm": 290.3,
+   "dias_calor_30c": 3,
+   "temp_max_absoluta_c": 32.5,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B66612290562177",
+   "municipio": "General Escobedo",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.838,
+    -100.3542
+   ],
+   "celda_grid": [
+    25.8348,
+    -100.3054
+   ],
+   "elevacion_m": 521.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 22.1,
+   "temp_min_media_c": 14.5,
+   "lluvia_total_mm": 19.1,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 29.2,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B79821561160297",
+   "municipio": "San Pedro Garza García",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6529,
+    -100.3735
+   ],
+   "celda_grid": [
+    25.6942,
+    -100.3809
+   ],
+   "elevacion_m": 621.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.5,
+   "temp_min_media_c": 18.5,
+   "lluvia_total_mm": 214.3,
+   "dias_calor_30c": 3,
+   "temp_max_absoluta_c": 31.6,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B79821561160297",
+   "municipio": "San Pedro Garza García",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6529,
+    -100.3735
+   ],
+   "celda_grid": [
+    25.6942,
+    -100.3809
+   ],
+   "elevacion_m": 621.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.3,
+   "temp_min_media_c": 14.0,
+   "lluvia_total_mm": 25.3,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.7,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B93095957405368",
+   "municipio": "Apodaca",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.7845,
+    -100.1849
+   ],
+   "celda_grid": [
+    25.7645,
+    -100.1961
+   ],
+   "elevacion_m": 427.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 26.8,
+   "temp_min_media_c": 19.5,
+   "lluvia_total_mm": 256.6,
+   "dias_calor_30c": 4,
+   "temp_max_absoluta_c": 34.7,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B93095957405368",
+   "municipio": "Apodaca",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.7845,
+    -100.1849
+   ],
+   "celda_grid": [
+    25.7645,
+    -100.1961
+   ],
+   "elevacion_m": 427.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 22.7,
+   "temp_min_media_c": 14.6,
+   "lluvia_total_mm": 15.0,
+   "dias_calor_30c": 1,
+   "temp_max_absoluta_c": 30.0,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B2977795978715",
+   "municipio": "García",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.8047,
+    -100.6394
+   ],
+   "celda_grid": [
+    25.8348,
+    -100.5998
+   ],
+   "elevacion_m": 770.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 24.7,
+   "temp_min_media_c": 17.6,
+   "lluvia_total_mm": 172.3,
+   "dias_calor_30c": 2,
+   "temp_max_absoluta_c": 33.2,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B2977795978715",
+   "municipio": "García",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.8047,
+    -100.6394
+   ],
+   "celda_grid": [
+    25.8348,
+    -100.5998
+   ],
+   "elevacion_m": 770.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.3,
+   "temp_min_media_c": 12.9,
+   "lluvia_total_mm": 25.8,
+   "dias_calor_30c": 1,
+   "temp_max_absoluta_c": 30.2,
+   "dias_con_dato": 30
+  },
+  {
+   "shapeID": "50627088B99377367762424",
+   "municipio": "Monterrey",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6367,
+    -100.2943
+   ],
+   "celda_grid": [
+    25.6942,
+    -100.2829
+   ],
+   "elevacion_m": 575.0,
+   "mes": "2026-10",
+   "temp_max_media_c": 25.9,
+   "temp_min_media_c": 18.9,
+   "lluvia_total_mm": 221.7,
+   "dias_calor_30c": 3,
+   "temp_max_absoluta_c": 32.9,
+   "dias_con_dato": 31
+  },
+  {
+   "shapeID": "50627088B99377367762424",
+   "municipio": "Monterrey",
+   "zona_metro": "Monterrey",
+   "punto_consulta": [
+    25.6367,
+    -100.2943
+   ],
+   "celda_grid": [
+    25.6942,
+    -100.2829
+   ],
+   "elevacion_m": 575.0,
+   "mes": "2026-11",
+   "temp_max_media_c": 21.7,
+   "temp_min_media_c": 13.9,
+   "lluvia_total_mm": 24.5,
+   "dias_calor_30c": 0,
+   "temp_max_absoluta_c": 28.7,
+   "dias_con_dato": 30
+  }
+ ]
+}

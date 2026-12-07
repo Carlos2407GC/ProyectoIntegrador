@@ -1,5 +1,5 @@
 {
-  "run_id": "20261207T010028",
+  "run_id": "20261207T011150",
   "bronce": {
     "api": 1654,
     "legacy_csv": 1606,
@@ -125,11 +125,14 @@
   },
   "plata": {
     "filas": 2354,
-    "columnas": 43
+    "columnas": 50
   },
   "oro": {
-    "ciudad_dia": 244,
-    "ciudad_semana": 40,
+    "actividad_clima_ciudad_dia": 244,
+    "actividad_clima_ciudad_semana": 40,
+    "clima_municipal_mes": 80,
+    "clima_metro_mes": 8,
+    "observatorio_ciudad_mes": 8,
     "muestra_estratificada": 707,
     "spearman_pct_posts_clima": {
       "temp_max_c": 0.249,
@@ -137,5 +140,33 @@
       "pct_posts_clima": 1.0
     }
   },
-  "duracion_s": 2.14
+  "geo": {
+    "municipios": 40,
+    "puerta": {
+      "etapa": "geo",
+      "esquema": "puerta_geo",
+      "entrada": 80,
+      "validos": 80,
+      "cuarentena": 0,
+      "conservacion_ok": true,
+      "fallos_por_regla": {}
+    },
+    "celdas_compartidas": 16,
+    "dist_max_celda_km": 4.2,
+    "rango_intraurbano": {
+      "Ciudad de México 2026-10": 7.1,
+      "Ciudad de México 2026-11": 6.9,
+      "Colima 2026-10": 4.7,
+      "Colima 2026-11": 5.4,
+      "Guadalajara 2026-10": 2.9,
+      "Guadalajara 2026-11": 2.4,
+      "Monterrey 2026-10": 6.9,
+      "Monterrey 2026-11": 5.4
+    }
+  },
+  "linaje": {
+    "referencias": 17145,
+    "filas_oro": 380
+  },
+  "duracion_s": 5.7
 }

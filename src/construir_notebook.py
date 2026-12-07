@@ -213,6 +213,9 @@ todas las columnas (trazabilidad); la reducción se aplica en Oro y en los conju
 """),
 K("""
 df["score"] = df["score"].astype("int64")
+df["fecha_ingesta"] = df["bronce_archivo"].map(lambda a: C.FUENTES_BRONCE[a]["fecha_ingesta"])  # linaje (E2)
+df["id_ejecucion"] = "cuaderno"
+for c in ["bronce_linea", "clima_bronce_posicion"]: df[c] = df[c].astype("int64")
 for c in ["autor_hash", "texto", "flair"]:
     df[c] = df[c].astype(object).where(df[c].notna(), None)
 plata = df[list(Q.esquema_plata.columns)].sort_values("creado_local").reset_index(drop=True)

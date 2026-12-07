@@ -11,9 +11,9 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-from src import calidad, config as C, integracion, limpieza, transformacion
+from src import calidad, config as C, geoespacial, reporte_rastreo, ingesta, integracion, limpieza, linaje, mapas, transformacion
 
-for d in (C.PLATA, C.ORO, C.CUARENTENA, C.REPORTES):
+for d in (C.PLATA, C.ORO, C.CUARENTENA, C.REPORTES, C.LINAJE, C.RAIZ / "docs" / "E2" / "mapas", C.RAIZ / "docs" / "E2" / "reportes"):
     d.mkdir(parents=True, exist_ok=True)
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)-7s | %(message)s",
@@ -29,7 +29,11 @@ def ejecutar():
     t0 = time.time()
     run_id = datetime.now().strftime("%Y%m%dT%H%M%S")
     resumen = {"run_id": run_id}
-    log.info("=== Pipeline E1 | run %s ===", run_id)
+    log.info("=== Pipeline E1+E2 | run %s ===", run_id)
+
+    # ---------------------------------------------------------------- 0. Manifiesto de ingesta (integridad Bronce)
+    man = ingesta.registrar_bronce()["archivos"]
+    log.info("Manifiesto Bronce: %d archivos registrados, huellas SHA-256 verificadas", len(man))
 
     # ---------------------------------------------------------------- 1. Ingesta Bronce
     api, legacy, clima = integracion.leer_api(), integracion.leer_legacy(), integracion.leer_clima()
@@ -44,6 +48,8 @@ def ejecutar():
              len(posts), int((posts["fuentes_origen"] == "api+legacy_csv").sum()), len(conflictos), n_conf_ciudad)
     clima = limpieza.suavizar_clima(clima)
     posts = integracion.unir_clima(posts, clima)
+    posts["fecha_ingesta"] = posts["bronce_archivo"].map(lambda a: man.get(a, {}).get("fecha_ingesta"))
+    posts["id_ejecucion"] = run_id
     resumen["integracion"] = {"posts_unicos": len(posts),
                               "en_ambas_fuentes": int((posts["fuentes_origen"] == "api+legacy_csv").sum()),
                               "conflictos_valor": len(conflictos),
@@ -103,6 +109,8 @@ def ejecutar():
     df = transformacion.normalizar(df)
     df = transformacion.discretizar(df)
     df["score"] = df["score"].astype("int64")
+    df["bronce_linea"] = df["bronce_linea"].astype("int64")
+    df["clima_bronce_posicion"] = df["clima_bronce_posicion"].astype("int64")
     for c in ["autor_hash", "texto", "flair"]:
         df[c] = df[c].astype(object).where(df[c].notna(), None)
     df["texto_eliminado"] = df["texto_eliminado"].astype(bool)
@@ -123,23 +131,88 @@ def ejecutar():
     log.info("Plata: %d filas x %d columnas -> posts_clima_plata.parquet (contrato estricto OK)", *plata.shape)
     resumen["plata"] = {"filas": len(plata), "columnas": plata.shape[1]}
 
-    # ---------------------------------------------------------------- 9. Oro
+    # ---------------------------------------------------------------- 9. Oro (posts) + linaje
+    filas_lin = []
     dia, sem = transformacion.agregar_oro(plata)
-    dia.to_parquet(C.ORO / "actividad_clima_ciudad_dia.parquet", index=False)
-    sem.to_parquet(C.ORO / "actividad_clima_ciudad_semana.parquet", index=False)
+    plata_m = plata.assign(mes_clave=plata["fecha"].dt.strftime("%Y-%m"),
+                           fecha_txt=plata["fecha"].dt.strftime("%Y-%m-%d"),
+                           semana_txt=plata["semana_iso"].astype(str))
+    dia["id_linaje"] = [linaje.id_linaje("oro_actividad_ciudad_dia", c, f.strftime("%Y-%m-%d")) for c, f in zip(dia["ciudad"], dia["fecha"])]
+    sem["id_linaje"] = [linaje.id_linaje("oro_actividad_ciudad_semana", c, str(w)) for c, w in zip(sem["ciudad"], sem["semana_iso"])]
+    _, f1 = linaje.refs_posts(plata_m, "oro_actividad_ciudad_dia", ["ciudad", "fecha_txt"]); filas_lin += f1
+    _, f2 = linaje.refs_posts(plata_m, "oro_actividad_ciudad_semana", ["ciudad", "semana_txt"]); filas_lin += f2
     muestra = transformacion.muestra_estratificada(plata)
     muestra.to_parquet(C.PLATA / "muestra_estratificada_30pct.parquet", index=False)
+
+    # ---------------------------------------------------------------- 10. Fuente geoespacial (E2)
+    mun, cm = geoespacial.cargar_municipios(), geoespacial.cargar_clima_municipal()
+    geo = geoespacial.integrar(mun, cm)
+    geo_ok, geo_q, rep_geo = calidad.puerta_de_calidad(geo.drop(columns="geometry"), geoespacial.esquema_geo, etapa="geo")
+    geo_q.to_csv(C.CUARENTENA / f"cuarentena_geo_{run_id}.csv", index=False)
+    plata_geo = geo.loc[geo_ok.index] if len(geo_q) == 0 else geo[~geo.index.isin(geo_q.index)]
+    plata_geo = plata_geo.assign(fecha_ingesta=plata_geo["clima_bronce_archivo"].map(lambda a: man[a]["fecha_ingesta"]),
+                                 id_ejecucion=run_id)
+    plata_geo.to_parquet(C.PLATA / "municipios_clima_plata.parquet", index=False)
+    log.info("Geo: %d municipios x 2 meses | puerta: %d válidos, %d cuarentena | celdas compartidas=%d | dist. máx celda=%.1f km",
+             plata_geo["shapeID"].nunique(), rep_geo["validos"], rep_geo["cuarentena"],
+             int(plata_geo["celda_compartida"].sum()), plata_geo["dist_celda_municipio_km"].max())
+    oro_mun = geoespacial.oro_municipal(plata_geo)
+    oro_mun["id_linaje"] = [linaje.id_linaje("oro_clima_municipal_mes", s_, m_) for s_, m_ in zip(oro_mun["shapeID"], oro_mun["mes"])]
+    _, f3 = linaje.refs_geo(plata_geo, "oro_clima_municipal_mes", ["shapeID", "mes"]); filas_lin += f3
+    oro_met = geoespacial.oro_metro(oro_mun)
+    oro_met["id_linaje"] = [linaje.id_linaje("oro_clima_metro_mes", z, m_) for z, m_ in zip(oro_met["zona_metro"], oro_met["mes"])]
+    _, f4 = linaje.refs_geo(plata_geo, "oro_clima_metro_mes", ["zona_metro", "mes"]); filas_lin += f4
+
+    # Observatorio integrado ciudad-mes: conversación (Reddit) + clima intraurbano (geo)
+    obs = (plata_m.groupby(["ciudad", "mes_clave"])
+           .agg(n_posts=("post_id", "count"), posts_clima=("es_tema_clima", "sum"), score_mediano=("score", "median"))
+           .reset_index().rename(columns={"mes_clave": "mes"}))
+    obs["pct_posts_clima"] = (100 * obs["posts_clima"] / obs["n_posts"]).round(1)
+    obs = obs.merge(oro_met.drop(columns="id_linaje"), left_on=["ciudad", "mes"], right_on=["zona_metro", "mes"], how="left").drop(columns="zona_metro")
+    obs["id_linaje"] = [linaje.id_linaje("oro_observatorio_ciudad_mes", c, m_) for c, m_ in zip(obs["ciudad"], obs["mes"])]
+    _, f5 = linaje.refs_posts(plata_m, "oro_observatorio_ciudad_mes", ["ciudad", "mes_clave"]); filas_lin += f5
+    _, f6 = linaje.refs_geo(plata_geo.rename(columns={"zona_metro": "ciudad"}).assign(zona_metro=plata_geo["zona_metro"]),
+                            "oro_observatorio_ciudad_mes", ["ciudad", "mes"]); filas_lin += f6
+
+    # ---------------------------------------------------------------- 11. Linaje: tabla detalle + columnas resumen
+    lin = linaje.tabla_linaje(filas_lin)
+    lin.to_parquet(C.LINAJE / "linaje_oro.parquet", index=False)
+    res = linaje.resumen_por_fila(lin)
+    salidas = {"actividad_clima_ciudad_dia": dia, "actividad_clima_ciudad_semana": sem,
+               "clima_municipal_mes": oro_mun.drop(columns="geometry"), "clima_metro_mes": oro_met,
+               "observatorio_ciudad_mes": obs}
+    for nombre, t in salidas.items():
+        t = t.join(res, on="id_linaje")
+        t["id_ejecucion"] = run_id
+        if "n_posts" in t:
+            t["baja_confianza"] = t["n_posts"] < C.UMBRAL_K_MIN          # celdas pequeñas: no publicar sin agregación
+        t.to_parquet(C.ORO / f"{nombre}.parquet", index=False)
+        salidas[nombre] = t
+    problemas = linaje.verificar()
+    assert not problemas, problemas
+    log.info("Linaje: %d referencias Bronce para %d filas Oro en %d tablas | verificación OK",
+             len(lin), sum(len(t) for t in salidas.values()), len(salidas))
+
+    # ---------------------------------------------------------------- 12. Mapas
+    for mes in ["2026-10", "2026-11"]:
+        mapas.mapa_estatico(oro_mun, mes, C.RAIZ / "docs" / "E2" / "mapas" / f"anomalia_tmax_{mes}.png")
+    mapas.mapa_interactivo(oro_mun, "2026-11", C.RAIZ / "docs" / "E2" / "mapas" / "clima_municipal_2026-11.html")
+
+    reporte_rastreo.main()
     rho = dia[["temp_max_c", "lluvia_mm", "pct_posts_clima"]].corr(method="spearman")["pct_posts_clima"].round(3).to_dict()
-    log.info("Oro: %d filas ciudad-día | %d ciudad-semana | reducción %d posts -> %d filas (%.1f%%)",
-             len(dia), len(sem), len(plata), len(dia), 100 * len(dia) / len(plata))
-    log.info("Muestra estratificada: %d filas (30%% por ciudad)", len(muestra))
-    resumen["oro"] = {"ciudad_dia": len(dia), "ciudad_semana": len(sem), "muestra_estratificada": len(muestra),
+    log.info("Oro: %s", {k: len(v) for k, v in salidas.items()})
+    resumen["oro"] = {**{k: len(v) for k, v in salidas.items()}, "muestra_estratificada": len(muestra),
                       "spearman_pct_posts_clima": rho}
     resumen["reduccion"]["agregacion"] = f"{len(plata)} posts -> {len(dia)} filas ciudad-día"
+    resumen["geo"] = {"municipios": int(plata_geo["shapeID"].nunique()), "puerta": rep_geo,
+                      "celdas_compartidas": int(plata_geo["celda_compartida"].sum()),
+                      "dist_max_celda_km": float(plata_geo["dist_celda_municipio_km"].max()),
+                      "rango_intraurbano": {f"{z} {m_}": v for (z, m_), v in oro_met.set_index(["zona_metro", "mes"])["rango_termico_intraurbano_c"].items()}}
+    resumen["linaje"] = {"referencias": len(lin), "filas_oro": sum(len(t) for t in salidas.values())}
 
     resumen["duracion_s"] = round(time.time() - t0, 2)
     with open(C.REPORTES / "resumen_ejecucion.json", "w", encoding="utf-8") as f:
-        json.dump(resumen, f, ensure_ascii=False, indent=2, default=str)
+        json.dump(resumen, f, ensure_ascii=False, indent=2, default=lambda o: str(o))
     log.info("=== Fin OK en %.2f s ===", resumen["duracion_s"])
     return resumen
 

@@ -7,3 +7,7 @@ pyarrow>=15
 matplotlib>=3.8
 jupyter
 pytest
+geopandas>=0.14
+shapely>=2.0
+folium>=0.15
+requests>=2.31
