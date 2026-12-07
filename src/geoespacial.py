@@ -22,7 +22,14 @@ from src.integracion import _rel
 
 # ------------------------------------------------------------------ lectura Bronce
 def cargar_municipios():
-    g = gpd.read_file(C.GEO_MUNICIPIOS)
+    """E3: el GeoJSON nacional (17 MB, 2,457 municipios) se parsea solo si cambió; el resultado filtrado
+    se guarda en data/cache/ con la huella SHA-256 del archivo Bronce como clave."""
+    from src import ingesta
+    huella = ingesta.sha256(C.GEO_MUNICIPIOS)
+    cache = C.DATA / "cache" / f"municipios_metro_{huella[:16]}.parquet"
+    if cache.exists():
+        return gpd.read_parquet(cache)
+    g = gpd.read_file(C.GEO_MUNICIPIOS, columns=["shapeName", "shapeID"])
     g["bronce_archivo"] = _rel(C.GEO_MUNICIPIOS)
     g["bronce_indice"] = g.index                                     # posición del Feature en el GeoJSON
     rep = g.geometry.representative_point()
@@ -36,7 +43,10 @@ def cargar_municipios():
             raise ValueError(f"{zona}: municipios no encontrados en geoBoundaries: {faltan}")
         sub["zona_metro"] = zona
         partes.append(sub)
-    return gpd.GeoDataFrame(pd.concat(partes, ignore_index=True), crs=g.crs)
+    out = gpd.GeoDataFrame(pd.concat(partes, ignore_index=True), crs=g.crs)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    out.to_parquet(cache, index=False)
+    return out
 
 
 def cargar_clima_municipal():

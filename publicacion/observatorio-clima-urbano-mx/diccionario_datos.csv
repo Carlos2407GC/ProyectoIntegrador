@@ -1,0 +1,73 @@
+archivo,componente,columna,tipo,nulos,descripcion
+datos/clima_ciudad_dia,real,region,str,0,"Región (Occidente, Centro, Noreste)"
+datos/clima_ciudad_dia,real,ciudad,str,0,"Zona metropolitana (Colima, Guadalajara, Ciudad de México, Monterrey)"
+datos/clima_ciudad_dia,real,fecha,str,0,Día (hora local de México)
+datos/clima_ciudad_dia,real,temp_max_c,float64,0,Temperatura máxima diaria a 2 m (°C)
+datos/clima_ciudad_dia,real,temp_min_c,float64,0,Temperatura mínima diaria a 2 m (°C)
+datos/clima_ciudad_dia,real,temp_max_suavizada,float64,0,Media móvil centrada de 3 días de temp_max_c (°C)
+datos/clima_ciudad_dia,real,lluvia_mm,float64,0,Precipitación diaria acumulada (mm)
+datos/clima_ciudad_dia,real,viento_max_kmh,float64,0,Viento máximo diario a 10 m (km/h)
+datos/clima_ciudad_dia,real,nivel_temperatura,str,0,"Discretización de temp_max_c: fresco <22, templado 22-28, caluroso 28-32, muy caluroso ≥32 °C"
+datos/clima_ciudad_dia,real,nivel_lluvia,str,0,"Discretización de lluvia: seco <0.5, ligera <5, moderada <20, fuerte ≥20 mm"
+datos/clima_municipal_mes,real,zona_metro,str,0,Zona metropolitana a la que pertenece el municipio
+datos/clima_municipal_mes,real,shapeID,str,0,Identificador del municipio en geoBoundaries MEX ADM2
+datos/clima_municipal_mes,real,municipio,str,0,Nombre del municipio o alcaldía
+datos/clima_municipal_mes,real,mes,str,0,Mes (AAAA-MM)
+datos/clima_municipal_mes,real,temp_max_media_c,float64,0,Media mensual de la temperatura máxima diaria (°C)
+datos/clima_municipal_mes,real,temp_min_media_c,float64,0,Media mensual de la temperatura mínima diaria (°C)
+datos/clima_municipal_mes,real,lluvia_total_mm,float64,0,Precipitación acumulada del mes (mm)
+datos/clima_municipal_mes,real,dias_calor_30c,int64,0,Días del mes con máxima ≥ 30 °C
+datos/clima_municipal_mes,real,temp_max_absoluta_c,float64,0,Temperatura máxima absoluta del mes (°C)
+datos/clima_municipal_mes,real,dias_con_dato,int64,0,Días con dato en el mes
+datos/clima_municipal_mes,real,elevacion_m,float64,0,Elevación de la celda del reanálisis (m)
+datos/clima_municipal_mes,real,area_km2,float64,0,"Área del municipio (km², EPSG:6372)"
+datos/clima_municipal_mes,real,lat_consulta,float64,0,Latitud del punto representativo consultado
+datos/clima_municipal_mes,real,lon_consulta,float64,0,Longitud del punto representativo consultado
+datos/clima_municipal_mes,real,celda_grid_id,str,0,"Celda del reanálisis que respondió (lat,lon)"
+datos/clima_municipal_mes,real,celda_compartida,bool,0,True si otro municipio usa la misma celda ese mes (limitación de resolución)
+datos/clima_municipal_mes,real,dist_celda_municipio_km,float64,0,Distancia de la celda al polígono municipal (km; 0 = dentro)
+datos/clima_municipal_mes,real,tmax_metro_ponderada,float64,0,Media de temp_max_media_c de la zona metro ponderada por área (°C)
+datos/clima_municipal_mes,real,anomalia_tmax_c,float64,0,temp_max_media_c menos la media ponderada de su zona metro (°C)
+datos/clima_municipal_mes,real,rango_relativo,str,0,Discretización de la anomalía (mucho más fresco … mucho más cálido)
+datos/clima_municipal_mes,real,id_linaje,str,0,Identificador de linaje (rastreable con src/linaje.py en el repositorio)
+datos/clima_metro_mes,real,zona_metro,str,0,Zona metropolitana a la que pertenece el municipio
+datos/clima_metro_mes,real,mes,str,0,Mes (AAAA-MM)
+datos/clima_metro_mes,real,n_municipios,int64,0,Municipios de la zona metro
+datos/clima_metro_mes,real,area_total_km2,float64,0,Área total de la zona metro (km²)
+datos/clima_metro_mes,real,tmax_ponderada_c,float64,0,"Temperatura máxima media de la zona, ponderada por área (°C)"
+datos/clima_metro_mes,real,tmax_min_municipal_c,float64,0,Menor temp_max_media_c entre municipios (°C)
+datos/clima_metro_mes,real,tmax_max_municipal_c,float64,0,Mayor temp_max_media_c entre municipios (°C)
+datos/clima_metro_mes,real,rango_termico_intraurbano_c,float64,0,tmax_max_municipal_c − tmax_min_municipal_c (°C)
+datos/clima_metro_mes,real,municipio_mas_calido,str,0,Municipio con mayor temp_max_media_c
+datos/clima_metro_mes,real,lluvia_media_mm,float64,0,Precipitación mensual media entre municipios (mm)
+datos/clima_metro_mes,real,dias_calor_max,int64,0,Máximo de días de calor entre municipios
+datos/clima_metro_mes,real,id_linaje,str,0,Identificador de linaje (rastreable con src/linaje.py en el repositorio)
+datos/municipios_metro.geojson,real,shapeID,str,0,Identificador del municipio en geoBoundaries MEX ADM2
+datos/municipios_metro.geojson,real,municipio,str,0,Nombre del municipio o alcaldía
+datos/municipios_metro.geojson,real,zona_metro,str,0,Zona metropolitana a la que pertenece el municipio
+datos/municipios_metro.geojson,real,area_km2,float,0,"Área del municipio (km², EPSG:6372)"
+datos/municipios_metro.geojson,real,geometry,MultiPolygon,0,"Polígono municipal (EPSG:4326), geoBoundaries 2012"
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,region,category,0,"Región (Occidente, Centro, Noreste)"
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,ciudad,category,0,"Zona metropolitana (Colima, Guadalajara, Ciudad de México, Monterrey)"
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,fecha,str,0,Día (hora local de México)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,n_posts,int64,0,Posts válidos (SINTÉTICO)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,posts_clima,int64,0,Posts cuyo título trata del clima (SINTÉTICO)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,pct_posts_clima,float64,0,Porcentaje de posts sobre clima (SINTÉTICO)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,score_mediano,float64,0,Mediana de votos (SINTÉTICO)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,comentarios_total,int64,0,Comentarios totales (SINTÉTICO)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,ratio_medio,float64,0,upvote_ratio medio (SINTÉTICO)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,temp_max_c,float64,0,Temperatura máxima diaria a 2 m (°C)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,lluvia_mm,float64,0,Precipitación diaria acumulada (mm)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,baja_confianza,bool,0,True si la celda agrega menos de 5 posts (no interpretar sola)
+sintetico/actividad_reddit_ciudad_dia,SINTÉTICO,id_linaje,str,0,Identificador de linaje (rastreable con src/linaje.py en el repositorio)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,ciudad,str,0,"Zona metropolitana (Colima, Guadalajara, Ciudad de México, Monterrey)"
+sintetico/observatorio_ciudad_mes,SINTÉTICO,mes,str,0,Mes (AAAA-MM)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,n_posts,int64,0,Posts válidos (SINTÉTICO)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,posts_clima,int64,0,Posts cuyo título trata del clima (SINTÉTICO)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,pct_posts_clima,float64,0,Porcentaje de posts sobre clima (SINTÉTICO)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,score_mediano,float64,0,Mediana de votos (SINTÉTICO)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,tmax_ponderada_c,float64,0,"Temperatura máxima media de la zona, ponderada por área (°C)"
+sintetico/observatorio_ciudad_mes,SINTÉTICO,rango_termico_intraurbano_c,float64,0,tmax_max_municipal_c − tmax_min_municipal_c (°C)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,municipio_mas_calido,str,0,Municipio con mayor temp_max_media_c
+sintetico/observatorio_ciudad_mes,SINTÉTICO,baja_confianza,bool,0,True si la celda agrega menos de 5 posts (no interpretar sola)
+sintetico/observatorio_ciudad_mes,SINTÉTICO,id_linaje,str,0,Identificador de linaje (rastreable con src/linaje.py en el repositorio)

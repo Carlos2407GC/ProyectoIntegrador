@@ -1,4 +1,4 @@
 variable,predictor,prueba,mediana_si_falta,mediana_no_falta,p_valor
-upvote_ratio,log_score,Mann-Whitney,2.197,3.434,2.9973408508641723e-41
-upvote_ratio,longitud_titulo,Mann-Whitney,42.0,42.0,0.5147714336865562
-upvote_ratio,fuente,Chi-cuadrada,,,6.532797343841856e-57
+upvote_ratio,log_score,Mann-Whitney,2.197,3.434,3.338200304360186e-41
+upvote_ratio,longitud_titulo,Mann-Whitney,42.0,42.0,0.527387047144024
+upvote_ratio,fuente,Chi-cuadrada,,,2.622411346210914e-57

@@ -1,0 +1,9 @@
+zona_metro,mes,n_municipios,area_total_km2,tmax_ponderada_c,tmax_min_municipal_c,tmax_max_municipal_c,rango_termico_intraurbano_c,municipio_mas_calido,lluvia_media_mm,dias_calor_max,id_linaje
+Ciudad de México,2026-10,16,1486.17,18.45,15.5,22.6,7.1,Iztacalco,236.21,0,bd141780e764e073
+Ciudad de México,2026-11,16,1486.17,18.12,15.3,22.2,6.9,Tláhuac,109.74,0,b0bf2f92a7d5be30
+Colima,2026-10,5,2274.96,27.0,25.5,30.2,4.7,Coquimatlán,276.2,24,5cb4b850ffbdc4c5
+Colima,2026-11,5,2274.96,27.42,25.4,30.8,5.4,Coquimatlán,123.32,24,0637f8a92493c7fc
+Guadalajara,2026-10,10,3530.81,25.23,24.3,27.2,2.9,Acatlán de Juárez,164.51,2,abe715c1f1f7086b
+Guadalajara,2026-11,10,3530.81,24.86,24.3,26.7,2.4,Acatlán de Juárez,68.98,2,cddde56067c647d0
+Monterrey,2026-10,9,3112.04,23.83,19.9,26.8,6.9,Apodaca,228.83,4,19a7e89c9c129ca1
+Monterrey,2026-11,9,3112.04,20.39,17.3,22.7,5.4,Apodaca,23.34,1,e21b691cc514ae83

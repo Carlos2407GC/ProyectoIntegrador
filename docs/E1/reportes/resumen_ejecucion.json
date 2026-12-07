@@ -1,5 +1,5 @@
 {
-  "run_id": "20261207T011150",
+  "run_id": "20261207T013259",
   "bronce": {
     "api": 1654,
     "legacy_csv": 1606,
@@ -12,8 +12,8 @@
     "conflictos_por_campo": {
       "score": 794,
       "titulo": 18,
-      "num_comentarios": 8,
       "upvote_ratio": 8,
+      "num_comentarios": 8,
       "creado_local": 4
     },
     "ciudad_texto_vs_subreddit": 0
@@ -22,54 +22,55 @@
     "etapa": "entrada",
     "esquema": "puerta_entrada",
     "entrada": 2400,
-    "validos": 2354,
-    "cuarentena": 46,
+    "validos": 2366,
+    "cuarentena": 34,
     "conservacion_ok": true,
     "fallos_por_regla": {
-      "upvote_ratio · upvote_ratio fuera de [0, 1]": 13,
-      "score · score fuera de rango [0, 100000]": 7,
       "score · not_nullable": 7,
       "creado_local · not_nullable": 6,
+      "upvote_ratio · upvote_ratio fuera de [0, 1]": 5,
+      "score · score fuera de rango [0, 100000]": 5,
       "creado_local · fecha fuera de la ventana 2026-10-01 a 2026-11-30": 5,
       "post_id · not_nullable": 3,
-      "num_comentarios · num_comentarios fuera de rango [0, 50000]": 3,
       "subreddit · subreddit fuera del alcance del proyecto": 2,
-      "ciudad · not_nullable": 1
-    }
+      "ciudad · not_nullable": 1,
+      "num_comentarios · num_comentarios fuera de rango [0, 50000]": 1
+    },
+    "recuperados_por_respaldo": 12
   },
   "faltantes": {
     "perfil_pct": {
-      "upvote_ratio": 4.72,
-      "num_comentarios": 1.4,
-      "texto": 4.55,
-      "autor_hash": 2.55,
-      "flair": 15.17
+      "upvote_ratio": 4.69,
+      "num_comentarios": 1.39,
+      "texto": 4.52,
+      "autor_hash": 2.54,
+      "flair": 15.26
     },
     "diagnostico": {
       "num_comentarios": {
-        "auc_logistica": 0.57,
+        "auc_logistica": 0.568,
         "p_valores": {
-          "log_score": 0.7281,
-          "upvote_ratio": 0.2401,
-          "longitud_titulo": 0.8749,
-          "ciudad": 0.628
+          "log_score": 0.7229,
+          "upvote_ratio": 0.2371,
+          "longitud_titulo": 0.8864,
+          "ciudad": 0.6228
         }
       },
       "upvote_ratio": {
         "auc_logistica": 0.978,
         "p_valores": {
           "log_score": 0.0,
-          "longitud_titulo": 0.5148,
+          "longitud_titulo": 0.5274,
           "fuente": 0.0
         }
       },
       "texto": {
-        "auc_logistica": 0.547,
+        "auc_logistica": 0.548,
         "p_valores": {
-          "log_score": 0.5741,
-          "upvote_ratio": 0.4657,
-          "longitud_titulo": 0.3162,
-          "fuente": 0.1326
+          "log_score": 0.5673,
+          "upvote_ratio": 0.4609,
+          "longitud_titulo": 0.3257,
+          "fuente": 0.1231
         }
       }
     },
@@ -83,7 +84,7 @@
     "iqr_log_score": 53,
     "z_robusto_comentarios": 39,
     "isolation_forest": 71,
-    "coinciden_3_metodos": 34,
+    "coinciden_3_metodos": 36,
     "limites": {
       "iqr_log_score": [
         0.5,
@@ -91,7 +92,7 @@
       ],
       "winsor_p1_p99": [
         2.0,
-        1197.9299999999962
+        1195.6499999999983
       ]
     }
   },
@@ -107,12 +108,12 @@
         [
           "score",
           "num_comentarios",
-          0.907
+          0.908
         ],
         [
           "score_winsor",
           "num_comentarios",
-          0.907
+          0.908
         ],
         [
           "temp_max_c",
@@ -121,11 +122,15 @@
         ]
       ]
     },
-    "agregacion": "2354 posts -> 244 filas ciudad-día"
+    "agregacion": "2366 posts -> 244 filas ciudad-día"
+  },
+  "memoria_plata_mb": {
+    "objeto": 2.38,
+    "categorica": 1.334
   },
   "plata": {
-    "filas": 2354,
-    "columnas": 50
+    "filas": 2366,
+    "columnas": 51
   },
   "oro": {
     "actividad_clima_ciudad_dia": 244,
@@ -133,10 +138,10 @@
     "clima_municipal_mes": 80,
     "clima_metro_mes": 8,
     "observatorio_ciudad_mes": 8,
-    "muestra_estratificada": 707,
+    "muestra_estratificada": 710,
     "spearman_pct_posts_clima": {
-      "temp_max_c": 0.249,
-      "lluvia_mm": 0.368,
+      "temp_max_c": 0.248,
+      "lluvia_mm": 0.371,
       "pct_posts_clima": 1.0
     }
   },
@@ -165,8 +170,8 @@
     }
   },
   "linaje": {
-    "referencias": 17145,
+    "referencias": 17253,
     "filas_oro": 380
   },
-  "duracion_s": 5.7
+  "duracion_s": 2.57
 }

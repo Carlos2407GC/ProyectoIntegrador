@@ -1,6 +1,6 @@
 # Ejemplo de rastreo Oro → Plata → Bronce
 
-Generado con `python -m src.reporte_rastreo` (usa `linaje.rastrear`) sobre la ejecución `20261207T011150`.
+Generado con `python -m src.reporte_rastreo` (usa `linaje.rastrear`) sobre la ejecución `20261207T013259`.
 Al mostrar el contenido crudo se oculta el usuario (`[oculto]`); el dato original permanece solo en Bronce.
 
 ## 1. Fila de Oro `actividad_clima_ciudad_dia`
@@ -14,8 +14,8 @@ Archivos Bronce de origen: `data/bronze/clima/openmeteo_colima_2026-10_2026-11.j
 | clave_plata | rol | bronce_archivo | bronce_ubicacion | fecha_ingesta | contenido_bronce |
 |---|---|---|---|---|---|
 | 1q004bf | registro | data/bronze/reddit/reddit_export_legacy.csv | linea 812 | 2026-12-07T00:49:40-06:00 | 1q004bf,r/Colima,[oculto],02/10/2026 05:25,¿Qué tal es vivir en Colima?,Ya reporté al municipio pero nada.,29,86%,10,"Colima, Col.", |
-| 1q004bf | clima_diario | data/bronze/clima/openmeteo_colima_2026-10_2026-11.json | daily[1] | 2026-12-07T00:44:10-06:00 | {"time": "2026-10-02", "temperature_2m_max": 29.6, "temperature_2m_min": 22.1, "precipitation_sum": 1.7, "windspeed_10m_max": 15.6} |
 | 1q0027b | registro | data/bronze/reddit/reddit_export_legacy.csv | linea 434 | 2026-12-07T00:49:40-06:00 | 1q0027b,r/Colima,[oculto],02/10/2026 18:27,Fotos del atardecer en Colima,Ya reporté al municipio pero nada.,9,,4,COLIMA,Noticia |
+| 1q004bf | clima_diario | data/bronze/clima/openmeteo_colima_2026-10_2026-11.json | daily[1] | 2026-12-07T00:44:10-06:00 | {"time": "2026-10-02", "temperature_2m_max": 29.6, "temperature_2m_min": 22.1, "precipitation_sum": 1.7, "windspeed_10m_max": 15.6} |
 | 1q0027b | clima_diario | data/bronze/clima/openmeteo_colima_2026-10_2026-11.json | daily[1] | 2026-12-07T00:44:10-06:00 | {"time": "2026-10-02", "temperature_2m_max": 29.6, "temperature_2m_min": 22.1, "precipitation_sum": 1.7, "windspeed_10m_max": 15.6} |
 
 ## 2. Fila de Oro `clima_municipal_mes` (fuente geoespacial)

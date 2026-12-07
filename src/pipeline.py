@@ -23,6 +23,9 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)-7s | 
 log = logging.getLogger("e1")
 
 COLUMNAS_PLATA = list(calidad.esquema_plata.columns)
+CATEGORICAS = ["fuente", "fuentes_origen", "subreddit", "ciudad", "estado", "region", "flair", "franja_horaria",
+               "periodo_dia", "dia_semana", "tipo_dia", "mes", "nivel_temperatura", "nivel_lluvia", "nivel_popularidad",
+               "bronce_archivo", "clima_bronce_archivo", "fecha_ingesta", "id_ejecucion"]
 
 
 def ejecutar():
@@ -36,7 +39,11 @@ def ejecutar():
     log.info("Manifiesto Bronce: %d archivos registrados, huellas SHA-256 verificadas", len(man))
 
     # ---------------------------------------------------------------- 1. Ingesta Bronce
+    integracion.LINEAS_INVALIDAS.clear()
     api, legacy, clima = integracion.leer_api(), integracion.leer_legacy(), integracion.leer_clima()
+    ilegibles = pd.DataFrame(integracion.LINEAS_INVALIDAS)
+    if len(ilegibles):
+        log.warning("Bronce: %d líneas ilegibles enviadas a cuarentena", len(ilegibles))
     log.info("Bronce: API=%d registros | CSV legacy=%d | clima=%d ciudad-día", len(api), len(legacy), len(clima))
     resumen["bronce"] = {"api": len(api), "legacy_csv": len(legacy), "clima_ciudad_dia": len(clima)}
 
@@ -59,6 +66,11 @@ def ejecutar():
     # ---------------------------------------------------------------- 3. Puerta de Calidad
     validos, cuarentena, rep = calidad.puerta_de_calidad(posts)
     archivo_q = C.CUARENTENA / f"cuarentena_{run_id}.csv"
+    if len(ilegibles):
+        cuarentena = pd.concat([cuarentena, ilegibles.assign(etapa="lectura_bronce")], ignore_index=True)
+        rep["cuarentena"] += len(ilegibles)
+        rep["fallos_por_regla"]["lectura · línea Bronce ilegible"] = len(ilegibles)
+    rep["recuperados_por_respaldo"] = int((posts["respaldo_campo"].fillna("") != "").sum())
     cuarentena.to_csv(archivo_q, index=False)
     cuarentena.to_csv(C.CUARENTENA / "cuarentena_ultima.csv", index=False)
     log.info("Puerta de Calidad: %d válidos | %d a cuarentena (%s) | conservación=%s",
@@ -111,7 +123,8 @@ def ejecutar():
     df["score"] = df["score"].astype("int64")
     df["bronce_linea"] = df["bronce_linea"].astype("int64")
     df["clima_bronce_posicion"] = df["clima_bronce_posicion"].astype("int64")
-    for c in ["autor_hash", "texto", "flair"]:
+    df["respaldo_campo"] = df["respaldo_campo"].replace("", None)
+    for c in ["autor_hash", "texto", "flair", "respaldo_campo"]:
         df[c] = df[c].astype(object).where(df[c].notna(), None)
     df["texto_eliminado"] = df["texto_eliminado"].astype(bool)
     df["es_tema_clima"] = df["es_tema_clima"].astype(bool)
@@ -127,6 +140,11 @@ def ejecutar():
     # ---------------------------------------------------------------- 8. Contrato Plata
     plata = df[COLUMNAS_PLATA].sort_values("creado_local").reset_index(drop=True)
     calidad.validar_contrato_plata(plata)
+    # E3: tipos categóricos para columnas de baja cardinalidad (menos memoria en Plata y en Parquet)
+    resumen["memoria_plata_mb"] = {"objeto": round(plata.memory_usage(deep=True).sum() / 1e6, 3)}
+    for c in CATEGORICAS:
+        plata[c] = plata[c].astype("category")
+    resumen["memoria_plata_mb"]["categorica"] = round(plata.memory_usage(deep=True).sum() / 1e6, 3)
     plata.to_parquet(C.PLATA / "posts_clima_plata.parquet", index=False)
     log.info("Plata: %d filas x %d columnas -> posts_clima_plata.parquet (contrato estricto OK)", *plata.shape)
     resumen["plata"] = {"filas": len(plata), "columnas": plata.shape[1]}
@@ -139,8 +157,8 @@ def ejecutar():
                            semana_txt=plata["semana_iso"].astype(str))
     dia["id_linaje"] = [linaje.id_linaje("oro_actividad_ciudad_dia", c, f.strftime("%Y-%m-%d")) for c, f in zip(dia["ciudad"], dia["fecha"])]
     sem["id_linaje"] = [linaje.id_linaje("oro_actividad_ciudad_semana", c, str(w)) for c, w in zip(sem["ciudad"], sem["semana_iso"])]
-    _, f1 = linaje.refs_posts(plata_m, "oro_actividad_ciudad_dia", ["ciudad", "fecha_txt"]); filas_lin += f1
-    _, f2 = linaje.refs_posts(plata_m, "oro_actividad_ciudad_semana", ["ciudad", "semana_txt"]); filas_lin += f2
+    _, f1 = linaje.refs_posts(plata_m, "oro_actividad_ciudad_dia", ["ciudad", "fecha_txt"]); filas_lin.append(f1)
+    _, f2 = linaje.refs_posts(plata_m, "oro_actividad_ciudad_semana", ["ciudad", "semana_txt"]); filas_lin.append(f2)
     muestra = transformacion.muestra_estratificada(plata)
     muestra.to_parquet(C.PLATA / "muestra_estratificada_30pct.parquet", index=False)
 
@@ -158,10 +176,10 @@ def ejecutar():
              int(plata_geo["celda_compartida"].sum()), plata_geo["dist_celda_municipio_km"].max())
     oro_mun = geoespacial.oro_municipal(plata_geo)
     oro_mun["id_linaje"] = [linaje.id_linaje("oro_clima_municipal_mes", s_, m_) for s_, m_ in zip(oro_mun["shapeID"], oro_mun["mes"])]
-    _, f3 = linaje.refs_geo(plata_geo, "oro_clima_municipal_mes", ["shapeID", "mes"]); filas_lin += f3
+    _, f3 = linaje.refs_geo(plata_geo, "oro_clima_municipal_mes", ["shapeID", "mes"]); filas_lin.append(f3)
     oro_met = geoespacial.oro_metro(oro_mun)
     oro_met["id_linaje"] = [linaje.id_linaje("oro_clima_metro_mes", z, m_) for z, m_ in zip(oro_met["zona_metro"], oro_met["mes"])]
-    _, f4 = linaje.refs_geo(plata_geo, "oro_clima_metro_mes", ["zona_metro", "mes"]); filas_lin += f4
+    _, f4 = linaje.refs_geo(plata_geo, "oro_clima_metro_mes", ["zona_metro", "mes"]); filas_lin.append(f4)
 
     # Observatorio integrado ciudad-mes: conversación (Reddit) + clima intraurbano (geo)
     obs = (plata_m.groupby(["ciudad", "mes_clave"])
@@ -170,9 +188,9 @@ def ejecutar():
     obs["pct_posts_clima"] = (100 * obs["posts_clima"] / obs["n_posts"]).round(1)
     obs = obs.merge(oro_met.drop(columns="id_linaje"), left_on=["ciudad", "mes"], right_on=["zona_metro", "mes"], how="left").drop(columns="zona_metro")
     obs["id_linaje"] = [linaje.id_linaje("oro_observatorio_ciudad_mes", c, m_) for c, m_ in zip(obs["ciudad"], obs["mes"])]
-    _, f5 = linaje.refs_posts(plata_m, "oro_observatorio_ciudad_mes", ["ciudad", "mes_clave"]); filas_lin += f5
+    _, f5 = linaje.refs_posts(plata_m, "oro_observatorio_ciudad_mes", ["ciudad", "mes_clave"]); filas_lin.append(f5)
     _, f6 = linaje.refs_geo(plata_geo.rename(columns={"zona_metro": "ciudad"}).assign(zona_metro=plata_geo["zona_metro"]),
-                            "oro_observatorio_ciudad_mes", ["ciudad", "mes"]); filas_lin += f6
+                            "oro_observatorio_ciudad_mes", ["ciudad", "mes"]); filas_lin.append(f6)
 
     # ---------------------------------------------------------------- 11. Linaje: tabla detalle + columnas resumen
     lin = linaje.tabla_linaje(filas_lin)

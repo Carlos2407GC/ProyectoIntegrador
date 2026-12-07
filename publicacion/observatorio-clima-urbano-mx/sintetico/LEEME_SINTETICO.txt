@@ -1,0 +1,2 @@
+ADVERTENCIA: los archivos de esta carpeta provienen de posts de Reddit SIMULADOS para demostrar el pipeline.
+No describen la conversación real en Reddit. No los use para conclusiones sobre personas o ciudades.

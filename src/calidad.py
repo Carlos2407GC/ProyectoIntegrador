@@ -93,6 +93,7 @@ esquema_plata = pa.DataFrameSchema(
         "clima_bronce_posicion": pa.Column("int64", pa.Check.ge(0)),
         "fecha_ingesta": pa.Column(str, pa.Check.str_matches(r"^\d{4}-\d{2}-\d{2}T")),
         "id_ejecucion": pa.Column(str),
+        "respaldo_campo": pa.Column(str, nullable=True),
     },
     strict=True, coerce=False, name="contrato_plata",
 )
@@ -134,5 +135,10 @@ def puerta_de_calidad(df: pd.DataFrame, esquema=esquema_entrada, etapa="entrada"
 
 
 def validar_contrato_plata(df: pd.DataFrame) -> pd.DataFrame:
-    """Contrato estricto: si falla se lanza la excepción (no se escribe Plata)."""
-    return esquema_plata.validate(df, lazy=True)
+    """Contrato estricto: si falla se lanza la excepción (no se escribe Plata).
+    Las columnas categóricas (E3) se validan por sus valores."""
+    d = df.copy()
+    for c in d.columns:
+        if isinstance(d[c].dtype, pd.CategoricalDtype):
+            d[c] = d[c].astype(object).where(d[c].notna(), None)
+    return esquema_plata.validate(d, lazy=True)

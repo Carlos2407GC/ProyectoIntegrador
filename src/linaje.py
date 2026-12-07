@@ -24,37 +24,42 @@ def id_linaje(tabla, *clave):
     return hashlib.sha1(("|".join([tabla, *map(str, clave)])).encode()).hexdigest()[:16]
 
 
+def _ids(df, tabla, claves):
+    return [id_linaje(tabla, *v) for v in df[claves].astype(str).itertuples(index=False)]
+
+
 def refs_posts(plata, tabla, claves):
-    """Referencias Bronce de cada post que alimenta una fila de Oro agregada por `claves`."""
+    """Referencias Bronce de cada post que alimenta una fila de Oro agregada por `claves`.
+    E3: vectorizado con explode (antes un bucle Python por post y por referencia)."""
     p = plata.copy()
-    p["id_linaje"] = [id_linaje(tabla, *v) for v in p[claves].astype(str).itertuples(index=False)]
-    filas = []
-    for r in p.itertuples(index=False):
-        for ref in json.loads(r.bronce_refs):                      # todas las fuentes que aportaron al post
-            archivo, linea = ref.rsplit(":", 1)
-            filas.append((tabla, r.id_linaje, "plata/posts_clima_plata", r.post_id, "registro", archivo, f"linea {linea}"))
-        filas.append((tabla, r.id_linaje, "plata/posts_clima_plata", r.post_id, "clima_diario",
-                      r.clima_bronce_archivo, f"daily[{r.clima_bronce_posicion}]"))
-    return p, filas
+    p["id_linaje"] = _ids(p, tabla, claves)
+    reg = p[["id_linaje", "post_id", "bronce_refs"]].assign(ref=p["bronce_refs"].map(json.loads)).explode("ref")
+    partes = reg["ref"].str.rsplit(":", n=1, expand=True)
+    reg = pd.DataFrame({"tabla_oro": tabla, "id_linaje": reg["id_linaje"].values, "capa_plata": "plata/posts_clima_plata",
+                        "clave_plata": reg["post_id"].values, "rol": "registro", "bronce_archivo": partes[0].values,
+                        "bronce_ubicacion": "linea " + partes[1].values})
+    cli = pd.DataFrame({"tabla_oro": tabla, "id_linaje": p["id_linaje"].values, "capa_plata": "plata/posts_clima_plata",
+                        "clave_plata": p["post_id"].values, "rol": "clima_diario",
+                        "bronce_archivo": p["clima_bronce_archivo"].values,
+                        "bronce_ubicacion": "daily[" + p["clima_bronce_posicion"].astype(str).values + "]"})
+    return p, pd.concat([reg, cli], ignore_index=True)
 
 
 def refs_geo(plata_geo, tabla, claves):
-    p = plata_geo.copy()
-    p["id_linaje"] = [id_linaje(tabla, *v) for v in p[claves].astype(str).itertuples(index=False)]
-    filas = []
-    for r in p.itertuples(index=False):
-        clave = f"{r.shapeID}|{r.mes}"
-        filas.append((tabla, r.id_linaje, "plata/municipios_clima_plata", clave, "limite_municipal",
-                      r.bronce_archivo, f"features[{r.bronce_indice}]"))
-        filas.append((tabla, r.id_linaje, "plata/municipios_clima_plata", clave, "clima_mensual",
-                      r.clima_bronce_archivo, f"registros[{r.clima_bronce_posicion}]"))
-    return p, filas
+    p = pd.DataFrame(plata_geo.drop(columns="geometry", errors="ignore")).copy()
+    p["id_linaje"] = _ids(p, tabla, claves)
+    clave = p["shapeID"].astype(str) + "|" + p["mes"].astype(str)
+    lim = pd.DataFrame({"tabla_oro": tabla, "id_linaje": p["id_linaje"], "capa_plata": "plata/municipios_clima_plata",
+                        "clave_plata": clave, "rol": "limite_municipal", "bronce_archivo": p["bronce_archivo"],
+                        "bronce_ubicacion": "features[" + p["bronce_indice"].astype(str) + "]"})
+    cli = lim.assign(rol="clima_mensual", bronce_archivo=p["clima_bronce_archivo"],
+                     bronce_ubicacion="registros[" + p["clima_bronce_posicion"].astype(str) + "]")
+    return p, pd.concat([lim, cli], ignore_index=True)
 
 
 def tabla_linaje(filas):
     man = ingesta.cargar_manifiesto()["archivos"]
-    df = pd.DataFrame(filas, columns=["tabla_oro", "id_linaje", "capa_plata", "clave_plata", "rol",
-                                      "bronce_archivo", "bronce_ubicacion"]).drop_duplicates()
+    df = pd.concat(filas, ignore_index=True).drop_duplicates()
     df["fecha_ingesta"] = df["bronce_archivo"].map(lambda a: man[a]["fecha_ingesta"])
     df["bronce_sha256"] = df["bronce_archivo"].map(lambda a: man[a]["sha256"])
     return df

@@ -17,6 +17,8 @@ import pandas as pd
 
 from src import config as C
 
+LINEAS_INVALIDAS = []      # líneas de Bronce que no se pueden parsear (van a cuarentena con su motivo)
+
 COLUMNAS = ["post_id", "fuente", "capturado_en", "subreddit", "ciudad", "autor_hash", "creado_local",
             "titulo", "texto", "score", "upvote_ratio", "num_comentarios", "flair"]
 
@@ -38,14 +40,24 @@ def _salt() -> str:
         for linea in env.read_text(encoding="utf-8").splitlines():
             if linea.startswith(C.SALT_ENV + "="):
                 os.environ[C.SALT_ENV] = linea.split("=", 1)[1].strip()
-    return os.environ.get(C.SALT_ENV, "")
+    salt = os.environ.get(C.SALT_ENV, "")
+    if len(salt) < 16:                                   # E3: falla cerrada (antes se aceptaba un salt vacío)
+        raise RuntimeError(f"{C.SALT_ENV} ausente o débil (< 16 caracteres). Defínalo en .env; no se seudonimiza sin salt.")
+    return salt
+
+
+def seudonimizar_serie(autores: pd.Series) -> pd.Series:
+    """SHA-256 + salt del nombre de usuario (PII). Cuentas borradas -> NaN.
+    E3: el salt se lee una sola vez y se hashea cada usuario distinto una sola vez."""
+    salt = _salt()
+    validos = autores.dropna()
+    validos = validos[~validos.isin(["[deleted]", ""])]
+    unicos = {a: hashlib.sha256((salt + str(a).strip().lower()).encode()).hexdigest() for a in validos.unique()}
+    return autores.map(unicos)
 
 
 def seudonimizar(autor):
-    """SHA-256 + salt del nombre de usuario (PII). Cuentas borradas -> NaN."""
-    if autor is None or (isinstance(autor, float) and np.isnan(autor)) or autor in ("[deleted]", ""):
-        return np.nan
-    return hashlib.sha256((_salt() + str(autor).strip().lower()).encode()).hexdigest()
+    return seudonimizar_serie(pd.Series([autor])).iloc[0]
 
 
 # ------------------------------------------------------------------ conversores de tipo
@@ -99,8 +111,14 @@ def leer_api(ruta=None) -> pd.DataFrame:
     rel = _rel(ruta)
     with open(ruta, encoding="utf-8") as f:
         for n_linea, linea in enumerate(f, start=1):
-            r = json.loads(linea)
-            d = r["data"]
+            try:                                          # E3: una línea corrupta ya no detiene el pipeline
+                r = json.loads(linea)
+                d = r["data"]
+            except (json.JSONDecodeError, KeyError, TypeError) as e:
+                LINEAS_INVALIDAS.append({"bronce_archivo": rel, "bronce_linea": n_linea, "fuente": "api",
+                                         "motivo_cuarentena": f"línea Bronce ilegible: {type(e).__name__}",
+                                         "contenido": linea[:300]})
+                continue
             filas.append({
                 "bronce_archivo": rel, "bronce_linea": n_linea,
                 "post_id": d.get("id"), "fuente": "api", "capturado_en": r.get("_capturado_en"),
@@ -121,7 +139,19 @@ def leer_api(ruta=None) -> pd.DataFrame:
 
 def leer_legacy(ruta=None) -> pd.DataFrame:
     ruta = ruta or C.BRONZE / "reddit" / "reddit_export_legacy.csv"
-    raw = pd.read_csv(ruta, dtype=str, keep_default_na=False)
+    import csv as _csv
+    with open(ruta, encoding="utf-8", newline="") as f:      # E3: filas con número de campos incorrecto -> cuarentena
+        filas = list(_csv.reader(f))
+    enc, cuerpo = filas[0], filas[1:]
+    buenas, idx = [], []
+    for i, fila in enumerate(cuerpo):
+        if len(fila) == len(enc):
+            buenas.append(fila); idx.append(i)
+        else:
+            LINEAS_INVALIDAS.append({"bronce_archivo": _rel(ruta), "bronce_linea": i + 2, "fuente": "legacy_csv",
+                                     "motivo_cuarentena": f"fila CSV con {len(fila)} campos (se esperaban {len(enc)})",
+                                     "contenido": ",".join(fila)[:300]})
+    raw = pd.DataFrame(buenas, columns=enc, index=idx)
     df = pd.DataFrame({
         "bronce_archivo": _rel(ruta), "bronce_linea": raw.index + 2,      # +1 encabezado, +1 base 1
         "post_id": raw["ID_Post"].replace("", np.nan), "fuente": "legacy_csv",
@@ -152,7 +182,8 @@ def leer_clima(carpeta=None) -> pd.DataFrame:
     tablas = []
     for f in sorted(glob.glob(str(carpeta / "openmeteo_*.json"))):
         slug = os.path.basename(f).replace("openmeteo_", "").split("_2026")[0]
-        d = json.load(open(f, encoding="utf-8"))["daily"]
+        with open(f, encoding="utf-8") as fh:              # E3: sin archivos abiertos (ResourceWarning)
+            d = json.load(fh)["daily"]
         t = pd.DataFrame(d).rename(columns={"time": "fecha", "temperature_2m_max": "temp_max_c",
                                             "temperature_2m_min": "temp_min_c", "precipitation_sum": "lluvia_mm",
                                             "windspeed_10m_max": "viento_max_kmh"})
@@ -181,20 +212,37 @@ def integrar(api: pd.DataFrame, legacy: pd.DataFrame):
     todo["titulo"] = todo["titulo"].map(limpiar_texto)
     todo["texto"] = todo["texto"].map(limpiar_texto)
 
-    # Tabla de conflictos: ids presentes más de una vez con valores distintos
+    # Tabla de conflictos (E3: vectorizada; antes un bucle Python por post y por campo)
     con_id = todo[todo["post_id"].notna()]
-    dup = con_id[con_id.duplicated("post_id", keep=False)].sort_values(["post_id", "prioridad", "capturado_en"])
-    conflictos = []
-    for pid, g in dup.groupby("post_id"):
-        for campo in ["score", "upvote_ratio", "num_comentarios", "titulo", "creado_local"]:
-            col = g[campo].dropna()
-            if campo == "creado_local":          # el CSV guarda minutos, la API segundos: se compara al minuto
-                col = col.dt.floor("min")
-            vals = col.unique()
-            if len(vals) > 1:
-                conflictos.append({"post_id": pid, "campo": campo, "valores": " | ".join(map(str, vals)),
-                                   "fuentes": " | ".join(g["fuente"]), "regla": "prioridad API > captura reciente"})
-    conflictos = pd.DataFrame(conflictos)
+    dup = con_id[con_id.duplicated("post_id", keep=False)]
+    piezas = []
+    for campo in ["score", "upvote_ratio", "num_comentarios", "titulo", "creado_local"]:
+        v = dup[["post_id", "fuente", campo]].dropna()
+        if campo == "creado_local":                    # el CSV guarda minutos y la API segundos
+            v = v.assign(creado_local=v["creado_local"].dt.floor("min"))
+        n = v.groupby("post_id")[campo].nunique()
+        ids = n[n > 1].index
+        if len(ids):
+            g = v[v["post_id"].isin(ids)].groupby("post_id")
+            piezas.append(pd.DataFrame({"post_id": ids, "campo": campo,
+                                        "valores": g[campo].agg(lambda x: " | ".join(map(str, pd.unique(x)))).reindex(ids).values,
+                                        "fuentes": g["fuente"].agg(" | ".join).reindex(ids).values,
+                                        "regla": "prioridad API > captura reciente; respaldo por campo si el ganador es inválido"}))
+    conflictos = pd.concat(piezas, ignore_index=True) if piezas else pd.DataFrame(
+        columns=["post_id", "campo", "valores", "fuentes", "regla"])
+
+    # E3: respaldo por campo. Un valor fuera de rango en la fuente prioritaria se anula antes del coalesce,
+    # de modo que si la otra fuente trae un valor válido para ese post se usa ése (antes el post iba entero a cuarentena).
+    todo["respaldo_campo"] = ""
+    invalido = {"upvote_ratio": ~todo["upvote_ratio"].between(0, 1), "score": ~todo["score"].between(0, 100_000),
+                "num_comentarios": ~todo["num_comentarios"].between(0, 50_000)}
+    duplicado = todo["post_id"].notna() & todo.duplicated("post_id", keep=False)
+    for campo, mal in invalido.items():
+        marca = mal & todo[campo].notna() & duplicado
+        alterno_valido = todo.loc[~mal & todo[campo].notna() & duplicado, "post_id"]
+        marca &= todo["post_id"].isin(alterno_valido)
+        todo.loc[marca, "respaldo_campo"] += campo + ";"
+        todo.loc[marca, campo] = np.nan
 
     orden = todo.sort_values(["post_id", "prioridad", "capturado_en"], ascending=[True, False, False])
     sin_id = orden[orden["post_id"].isna()]
@@ -210,10 +258,11 @@ def integrar(api: pd.DataFrame, legacy: pd.DataFrame):
     ganador["bronce_archivo"] = ref_ganador["bronce_archivo"].reindex(ganador["post_id"]).values
     ganador["bronce_linea"] = ref_ganador["bronce_linea"].reindex(ganador["post_id"]).values
     ganador["bronce_refs"] = refs.reindex(ganador["post_id"]).values
+    ganador["respaldo_campo"] = con_id.groupby("post_id")["respaldo_campo"].agg("".join).reindex(ganador["post_id"]).values
     sin_id = sin_id.assign(fuentes_origen=sin_id["fuente"],
                            bronce_refs=(sin_id["bronce_archivo"] + ":" + sin_id["bronce_linea"].astype(str)).map(lambda r: json.dumps([r])))
     posts = pd.concat([ganador, sin_id], ignore_index=True)
-    posts["autor_hash"] = posts["autor"].map(seudonimizar)
+    posts["autor_hash"] = seudonimizar_serie(posts["autor"])
     posts = posts.drop(columns=["autor", "prioridad"])
     posts["fecha"] = posts["creado_local"].dt.normalize()
     return posts, conflictos

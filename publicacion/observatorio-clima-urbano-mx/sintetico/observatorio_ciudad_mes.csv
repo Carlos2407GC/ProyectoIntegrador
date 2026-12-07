@@ -1,0 +1,9 @@
+ciudad,mes,n_posts,posts_clima,pct_posts_clima,score_mediano,tmax_ponderada_c,rango_termico_intraurbano_c,municipio_mas_calido,baja_confianza,id_linaje
+Ciudad de México,2026-10,485,108,22.3,28.0,18.45,7.1,Iztacalco,False,c6198faf1890affe
+Ciudad de México,2026-11,451,56,12.4,27.0,18.12,6.9,Tláhuac,False,fdbb98aec428daa5
+Colima,2026-10,154,64,41.6,29.5,27.0,4.7,Coquimatlán,False,0c769abd6257b6cc
+Colima,2026-11,168,57,33.9,30.0,27.42,5.4,Coquimatlán,False,27fbcfde6b6faef7
+Guadalajara,2026-10,311,49,15.8,23.0,25.23,2.9,Acatlán de Juárez,False,84cf18056e9a41bf
+Guadalajara,2026-11,289,48,16.6,27.0,24.86,2.4,Acatlán de Juárez,False,a74ed23a912e4320
+Monterrey,2026-10,260,64,24.6,30.5,23.83,6.9,Apodaca,False,df26d6a3771e7541
+Monterrey,2026-11,248,35,14.1,33.0,20.39,5.4,Apodaca,False,c9ddddd62f739a71

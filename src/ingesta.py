@@ -12,12 +12,21 @@ from datetime import datetime
 from src import config as C
 
 
+_MEMO = {}
+
+
 def sha256(ruta, bloque=1 << 20):
+    """E3: memo por (ruta, tamaño, mtime) dentro del proceso; registrar y verificar ya no hashean dos veces."""
+    st = ruta.stat() if hasattr(ruta, "stat") else __import__("os").stat(ruta)
+    clave = (str(ruta), st.st_size, st.st_mtime_ns)
+    if clave in _MEMO:
+        return _MEMO[clave]
     h = hashlib.sha256()
     with open(ruta, "rb") as f:
         for b in iter(lambda: f.read(bloque), b""):
             h.update(b)
-    return h.hexdigest()
+    _MEMO[clave] = h.hexdigest()
+    return _MEMO[clave]
 
 
 def cargar_manifiesto():

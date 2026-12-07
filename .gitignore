@@ -3,3 +3,10 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 .pytest_cache/
+data/cache/
+*.huella
+# corridas de benchmark (solo se versiona la última ejecución)
+data/cuarentena/cuarentena_2026*.csv
+data/cuarentena/cuarentena_geo_2026*.csv
+!data/cuarentena/cuarentena_20261207T013259.csv
+!data/cuarentena/cuarentena_geo_20261207T013259.csv

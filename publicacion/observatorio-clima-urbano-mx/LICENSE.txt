@@ -1,0 +1,12 @@
+Observatorio de clima urbano en México (v1.0.0)
+Copyright (c) 2026 Proyecto Integrador ATD-2602, Grupo LCS2, TecNM Instituto Tecnológico de Colima
+
+Este dataset se distribuye bajo la licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+Texto legal: https://creativecommons.org/licenses/by/4.0/legalcode.es
+
+Usted puede copiar, redistribuir, adaptar y usar el material con cualquier propósito, siempre que dé crédito
+de forma adecuada, enlace a la licencia e indique si realizó cambios.
+
+Atribuciones obligatorias de las fuentes (también CC BY 4.0):
+  - Datos meteorológicos: Open-Meteo.com (https://open-meteo.com), reanálisis ERA5 / ERA5-Land.
+  - Límites municipales: geoBoundaries (Runfola et al., 2020), origen World Bank, municipios de México 2012.

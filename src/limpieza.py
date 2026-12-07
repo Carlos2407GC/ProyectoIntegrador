@@ -105,9 +105,12 @@ def tratar_atipicos(df, contaminacion=0.03):
     df["atipico_iqr_score"], lim = atipicos_iqr(log_s)
     df["atipico_z_robusto_comentarios"] = z_robusto(np.log1p(df["num_comentarios"])).abs() > 3.5
     X = np.column_stack([log_s, np.log1p(df["num_comentarios"]), df["upvote_ratio"], df["longitud_titulo"]])
-    iforest = IsolationForest(n_estimators=300, contamination=contaminacion, random_state=C.SEMILLA)
-    df["anomalia_iforest"] = iforest.fit_predict(X) == -1
-    df["iforest_puntaje"] = -iforest.score_samples(X)
+    iforest = IsolationForest(n_estimators=300, contamination=contaminacion, random_state=C.SEMILLA, n_jobs=-1)
+    iforest.fit(X)
+    # E3: antes fit_predict() + score_samples() puntuaban dos veces; predict == (score_samples < offset_)
+    puntaje = iforest.score_samples(X)
+    df["anomalia_iforest"] = puntaje < iforest.offset_
+    df["iforest_puntaje"] = -puntaje
     p1, p99 = df["score"].quantile([0.01, 0.99])
     df["score_winsor"] = df["score"].clip(p1, p99).astype(float)
     limites = {"iqr_log_score": [round(float(np.expm1(lim[0])), 1), round(float(np.expm1(lim[1])), 1)],

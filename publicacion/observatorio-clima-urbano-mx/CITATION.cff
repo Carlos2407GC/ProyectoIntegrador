@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Si usa este dataset, cítelo así."
+title: "Observatorio de clima urbano en México: clima diario y heterogeneidad térmica intraurbana en 4 zonas metropolitanas (oct-nov 2026)"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: CC-BY-4.0
+type: dataset
+authors:
+  - name: "Proyecto Integrador ATD-2602, Grupo LCS2, TecNM Instituto Tecnológico de Colima"
+repository-code: "https://github.com/Carlos2407GC/ProyectoIntegrador"
+references:
+  - type: dataset
+    title: "Open-Meteo Historical Weather API"
+    url: "https://open-meteo.com"
+  - type: article
+    title: "geoBoundaries: A global database of political administrative boundaries"
+    authors: [{name: "Runfola, D. et al."}]
+    year: 2020
+    journal: "PLoS ONE"

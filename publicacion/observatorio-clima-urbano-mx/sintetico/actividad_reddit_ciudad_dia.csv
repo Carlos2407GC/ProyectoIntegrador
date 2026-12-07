@@ -1,0 +1,245 @@
+region,ciudad,fecha,n_posts,posts_clima,pct_posts_clima,score_mediano,comentarios_total,ratio_medio,temp_max_c,lluvia_mm,baja_confianza,id_linaje
+Centro,Ciudad de México,2026-10-01,21,9,42.9,20.0,333,0.901,24.0,15.0,False,377355a1fae1edb3
+Centro,Ciudad de México,2026-10-02,11,7,63.6,25.0,257,0.887,22.6,19.3,False,443b18f652b3b882
+Centro,Ciudad de México,2026-10-03,9,5,55.6,19.0,164,0.877,23.4,24.3,False,75790839f56a1602
+Centro,Ciudad de México,2026-10-04,11,7,63.6,56.0,771,0.861,20.8,26.2,False,01a822018ed361a8
+Centro,Ciudad de México,2026-10-05,12,5,41.7,38.5,198,0.853,22.0,22.9,False,4b27a4f28f89e3da
+Centro,Ciudad de México,2026-10-06,16,9,56.2,21.5,657,0.853,21.9,17.7,False,4ca341c1b539364a
+Centro,Ciudad de México,2026-10-07,14,1,7.1,41.5,242,0.879,20.2,5.7,False,8ed233cbd9e3dfcd
+Centro,Ciudad de México,2026-10-08,24,7,29.2,20.5,920,0.882,20.3,12.1,False,dc4d4c4edf1b0d4d
+Centro,Ciudad de México,2026-10-09,21,16,76.2,22.0,2222,0.89,18.5,11.9,False,16d7b6489f8dd3ec
+Centro,Ciudad de México,2026-10-10,21,5,23.8,27.0,475,0.887,20.1,7.8,False,d06f036edbc9ac9f
+Centro,Ciudad de México,2026-10-11,13,2,15.4,40.0,817,0.872,21.7,9.5,False,b44c26ac2c757e8f
+Centro,Ciudad de México,2026-10-12,14,7,50.0,34.0,361,0.861,23.8,6.9,False,b0cec888246b041c
+Centro,Ciudad de México,2026-10-13,16,0,0.0,13.5,286,0.919,24.0,0.7,False,c8e2e815441c13d1
+Centro,Ciudad de México,2026-10-14,18,3,16.7,67.5,1740,0.863,24.1,4.6,False,a858326f6b932615
+Centro,Ciudad de México,2026-10-15,16,2,12.5,33.5,410,0.86,22.9,6.8,False,dd4236815d9e14ae
+Centro,Ciudad de México,2026-10-16,13,8,61.5,35.0,232,0.883,22.0,15.3,False,fc32401858263c93
+Centro,Ciudad de México,2026-10-17,13,7,53.8,28.0,230,0.905,18.4,2.7,False,088f8cf6f57534a9
+Centro,Ciudad de México,2026-10-18,17,4,23.5,29.0,366,0.871,22.5,5.6,False,3cb1b73252223fde
+Centro,Ciudad de México,2026-10-19,14,0,0.0,27.5,325,0.849,21.4,0.4,False,2496968739964398
+Centro,Ciudad de México,2026-10-20,10,2,20.0,24.0,151,0.862,22.4,3.0,False,3628f457b8aaab28
+Centro,Ciudad de México,2026-10-21,24,0,0.0,34.5,788,0.877,22.1,0.2,False,840d9efa60211e53
+Centro,Ciudad de México,2026-10-22,13,0,0.0,32.0,200,0.861,20.3,1.5,False,39c80e6a09f7b35e
+Centro,Ciudad de México,2026-10-23,17,0,0.0,24.0,886,0.868,22.2,0.0,False,01c7f0c5d7f55403
+Centro,Ciudad de México,2026-10-24,15,0,0.0,18.0,419,0.869,21.4,0.1,False,a91363b58763e0d0
+Centro,Ciudad de México,2026-10-25,17,0,0.0,35.0,959,0.855,20.7,1.3,False,199cca78c9d0fa15
+Centro,Ciudad de México,2026-10-26,18,0,0.0,27.0,525,0.883,22.6,1.1,False,40ab0df202b1fce8
+Centro,Ciudad de México,2026-10-27,15,1,6.7,35.0,285,0.895,24.2,1.5,False,2436e42dcace72ff
+Centro,Ciudad de México,2026-10-28,13,0,0.0,22.0,390,0.883,24.1,0.8,False,6bd2c06bf6161510
+Centro,Ciudad de México,2026-10-29,23,0,0.0,19.0,565,0.907,24.6,0.2,False,579f4cc5bb055e8e
+Centro,Ciudad de México,2026-10-30,16,1,6.2,24.0,330,0.88,25.2,0.5,False,268d890fcada9f87
+Centro,Ciudad de México,2026-10-31,10,0,0.0,17.0,271,0.874,26.9,0.0,False,8e487c175330f6a3
+Centro,Ciudad de México,2026-11-01,18,2,11.1,36.0,742,0.882,25.1,0.5,False,fecee84e9a1bba8a
+Centro,Ciudad de México,2026-11-02,14,1,7.1,26.5,353,0.889,26.2,0.0,False,ea5d45ab66065a71
+Centro,Ciudad de México,2026-11-03,13,1,7.7,12.0,196,0.896,26.7,0.0,False,4d466057a01da12f
+Centro,Ciudad de México,2026-11-04,17,1,5.9,15.0,475,0.884,25.7,0.0,False,45aa3da5da2f0b21
+Centro,Ciudad de México,2026-11-05,22,1,4.5,20.5,806,0.878,25.4,4.7,False,8574e06279cfff31
+Centro,Ciudad de México,2026-11-06,17,1,5.9,39.0,586,0.874,23.6,1.3,False,9daeb0a2312494b0
+Centro,Ciudad de México,2026-11-07,11,0,0.0,22.0,143,0.843,23.8,0.1,False,6b4581b8b3bbadc1
+Centro,Ciudad de México,2026-11-08,17,1,5.9,30.0,382,0.884,23.3,4.5,False,b61e6d8783a107a4
+Centro,Ciudad de México,2026-11-09,19,1,5.3,44.0,375,0.865,23.4,0.4,False,2b9753c9cb301750
+Centro,Ciudad de México,2026-11-10,14,1,7.1,37.0,213,0.892,23.3,2.4,False,d48a12e75418665a
+Centro,Ciudad de México,2026-11-11,16,0,0.0,20.0,566,0.903,23.1,5.9,False,9ddd76f8e442fa13
+Centro,Ciudad de México,2026-11-12,17,11,64.7,28.0,357,0.861,18.4,8.4,False,94a83205e9f27801
+Centro,Ciudad de México,2026-11-13,10,1,10.0,20.0,443,0.847,19.3,2.1,False,5382cec023c036c8
+Centro,Ciudad de México,2026-11-14,13,0,0.0,22.0,202,0.874,21.0,0.0,False,9e8d8f45393a3eb6
+Centro,Ciudad de México,2026-11-15,15,0,0.0,24.0,347,0.889,22.6,0.0,False,8fb7948b7b7f94b7
+Centro,Ciudad de México,2026-11-16,12,0,0.0,32.0,385,0.882,22.0,0.3,False,8833c8b8aacdb59f
+Centro,Ciudad de México,2026-11-17,22,0,0.0,35.0,370,0.857,21.7,2.8,False,77ed27c9dd959e33
+Centro,Ciudad de México,2026-11-18,14,0,0.0,28.0,226,0.892,23.0,0.3,False,3a4208f1eceb7dda
+Centro,Ciudad de México,2026-11-19,10,1,10.0,20.0,105,0.898,21.4,3.3,False,d652ee5156e3b5f0
+Centro,Ciudad de México,2026-11-20,20,1,5.0,25.5,811,0.879,23.9,0.0,False,8c4c13e928957c7a
+Centro,Ciudad de México,2026-11-21,13,0,0.0,13.0,324,0.892,23.3,0.1,False,9ff3876342fab319
+Centro,Ciudad de México,2026-11-22,14,1,7.1,27.0,1477,0.854,23.1,2.1,False,fb1ffa357ee9cebd
+Centro,Ciudad de México,2026-11-23,18,3,16.7,26.0,296,0.902,21.8,2.9,False,b79b005c444a7a40
+Centro,Ciudad de México,2026-11-24,10,0,0.0,29.0,251,0.906,21.6,5.4,False,e7b6e244ca209a04
+Centro,Ciudad de México,2026-11-25,18,0,0.0,30.5,252,0.884,19.4,0.2,False,516692492fe01ef9
+Centro,Ciudad de México,2026-11-26,8,3,37.5,12.0,292,0.882,17.5,2.4,False,7dc645441ecb384d
+Centro,Ciudad de México,2026-11-27,9,5,55.6,44.0,275,0.891,11.5,11.8,False,8aa3e5c41157b8bc
+Centro,Ciudad de México,2026-11-28,17,14,82.4,36.0,841,0.877,11.3,33.6,False,c6fc4137480cfa94
+Centro,Ciudad de México,2026-11-29,10,0,0.0,18.0,122,0.895,19.5,2.2,False,920d71b73992fad5
+Centro,Ciudad de México,2026-11-30,23,6,26.1,26.0,2119,0.898,18.9,0.0,False,4e98da6c3133de0f
+Noreste,Monterrey,2026-10-01,9,9,100.0,38.0,143,0.91,32.8,27.6,False,005221c6c6c8c9a2
+Noreste,Monterrey,2026-10-02,9,4,44.4,19.0,171,0.869,25.5,58.4,False,6eadc6b2ae53fb0e
+Noreste,Monterrey,2026-10-03,6,5,83.3,16.5,83,0.882,26.9,33.1,False,8627af2410838d94
+Noreste,Monterrey,2026-10-04,5,2,40.0,40.0,236,0.864,24.9,9.5,False,64f67f6f63922df0
+Noreste,Monterrey,2026-10-05,11,2,18.2,27.0,321,0.918,25.3,12.0,False,bde24df12e860a03
+Noreste,Monterrey,2026-10-06,7,1,14.3,48.0,373,0.92,27.9,0.8,False,2cc75026920245c1
+Noreste,Monterrey,2026-10-07,7,2,28.6,97.0,334,0.903,27.9,1.4,False,f3772022950de5bc
+Noreste,Monterrey,2026-10-08,6,0,0.0,15.5,52,0.912,27.5,2.1,False,6fc9dc83274183cb
+Noreste,Monterrey,2026-10-09,9,1,11.1,35.0,205,0.864,27.4,0.7,False,9b6c1733923a14aa
+Noreste,Monterrey,2026-10-10,7,2,28.6,46.0,160,0.891,27.8,0.0,False,f0dba37ca63f867a
+Noreste,Monterrey,2026-10-11,6,3,50.0,103.5,324,0.848,27.6,3.2,False,a5d9c4f8a54c8c18
+Noreste,Monterrey,2026-10-12,8,3,37.5,21.5,181,0.885,29.7,0.9,False,e1fbc9948242ae78
+Noreste,Monterrey,2026-10-13,9,4,44.4,31.0,296,0.938,30.5,0.9,False,b55eb3e747f1d09b
+Noreste,Monterrey,2026-10-14,4,2,50.0,48.5,147,0.825,30.1,0.7,True,4de9e8b0e85d6f00
+Noreste,Monterrey,2026-10-15,15,5,33.3,28.0,256,0.893,29.3,2.1,False,fe2f7f437c93d3db
+Noreste,Monterrey,2026-10-16,7,2,28.6,24.0,83,0.884,21.4,46.3,False,c602e7e1d058ff71
+Noreste,Monterrey,2026-10-17,6,3,50.0,27.5,277,0.9,17.6,0.1,False,d831594f5550e8a3
+Noreste,Monterrey,2026-10-18,12,4,33.3,41.5,369,0.901,17.2,3.2,False,e20ff17960074f6d
+Noreste,Monterrey,2026-10-19,7,0,0.0,36.0,169,0.901,21.2,0.2,False,58312d653fc25030
+Noreste,Monterrey,2026-10-20,9,1,11.1,31.0,277,0.857,24.0,0.6,False,796de63897a5c072
+Noreste,Monterrey,2026-10-21,9,2,22.2,24.0,229,0.872,26.8,0.0,False,95ab497e0c4c4a9a
+Noreste,Monterrey,2026-10-22,9,1,11.1,25.0,357,0.854,26.6,0.0,False,56949b4024dc21fd
+Noreste,Monterrey,2026-10-23,7,0,0.0,25.0,141,0.866,26.9,0.2,False,4b8dcc9bfc292768
+Noreste,Monterrey,2026-10-24,14,2,14.3,42.0,2955,0.891,25.6,3.1,False,8b1ec3965cb326e8
+Noreste,Monterrey,2026-10-25,9,0,0.0,20.0,261,0.892,23.2,1.3,False,07690491eee2b781
+Noreste,Monterrey,2026-10-26,9,0,0.0,23.0,139,0.853,24.1,0.4,False,613176bd6db45e63
+Noreste,Monterrey,2026-10-27,9,0,0.0,21.0,302,0.902,25.2,0.6,False,ed86acd00866fe7a
+Noreste,Monterrey,2026-10-28,8,0,0.0,41.5,964,0.884,24.6,0.7,False,26e53418835ed8c8
+Noreste,Monterrey,2026-10-29,7,0,0.0,59.0,181,0.861,23.8,3.6,False,d51d5497121be4d2
+Noreste,Monterrey,2026-10-30,9,2,22.2,57.0,299,0.927,27.4,6.7,False,46c374863110f8e4
+Noreste,Monterrey,2026-10-31,11,2,18.2,29.0,190,0.928,27.1,1.3,False,486df51b9520e6e3
+Noreste,Monterrey,2026-11-01,6,0,0.0,45.0,118,0.865,27.3,0.7,False,def077f1a444b518
+Noreste,Monterrey,2026-11-02,8,1,12.5,36.5,107,0.872,28.7,0.0,False,792601aee4cc42ae
+Noreste,Monterrey,2026-11-03,6,0,0.0,90.0,265,0.9,28.7,0.1,False,9d26ca4e4750fbce
+Noreste,Monterrey,2026-11-04,9,0,0.0,21.0,474,0.889,25.6,0.0,False,bec717dc58d2cbf6
+Noreste,Monterrey,2026-11-05,12,4,33.3,41.0,465,0.842,27.8,0.2,False,3b28efe434466f8f
+Noreste,Monterrey,2026-11-06,5,1,20.0,49.0,82,0.936,23.2,1.5,False,834abab94ab1e447
+Noreste,Monterrey,2026-11-07,10,2,20.0,27.0,542,0.937,22.2,5.0,False,ea4b10bde808fa18
+Noreste,Monterrey,2026-11-08,9,2,22.2,19.0,213,0.859,19.3,4.8,False,5c710954d0a8792c
+Noreste,Monterrey,2026-11-09,4,0,0.0,19.5,483,0.898,20.4,0.6,True,55398a14c96e08a6
+Noreste,Monterrey,2026-11-10,5,0,0.0,46.0,146,0.85,20.3,0.2,False,f8aaf85b1ec073b1
+Noreste,Monterrey,2026-11-11,4,0,0.0,84.0,181,0.858,23.1,1.2,True,cef455e123c98038
+Noreste,Monterrey,2026-11-12,7,0,0.0,49.0,1795,0.84,22.5,3.1,False,2a5ec9af1dc51b1e
+Noreste,Monterrey,2026-11-13,6,0,0.0,66.0,143,0.835,23.8,0.0,False,f08fea3b63487f11
+Noreste,Monterrey,2026-11-14,9,1,11.1,31.0,351,0.854,24.7,0.1,False,a0b3c0a418d56325
+Noreste,Monterrey,2026-11-15,7,1,14.3,61.0,163,0.86,27.1,0.0,False,f18bc4431f3cf0f4
+Noreste,Monterrey,2026-11-16,9,3,33.3,36.0,359,0.936,18.6,2.9,False,a9cb8e8fb559e153
+Noreste,Monterrey,2026-11-17,9,5,55.6,41.0,162,0.837,16.4,0.8,False,a80c9d40931b1b3c
+Noreste,Monterrey,2026-11-18,9,0,0.0,13.0,166,0.891,19.0,0.0,False,40cf5b97215abd09
+Noreste,Monterrey,2026-11-19,11,0,0.0,19.0,361,0.863,21.1,0.0,False,1c85c93e01db4b97
+Noreste,Monterrey,2026-11-20,12,0,0.0,21.0,283,0.88,21.2,0.3,False,4432cd9cdd17acea
+Noreste,Monterrey,2026-11-21,12,0,0.0,41.0,1226,0.868,21.7,0.0,False,53ccfa985c922b23
+Noreste,Monterrey,2026-11-22,8,0,0.0,33.5,108,0.845,22.3,1.2,False,465824669cddf9ad
+Noreste,Monterrey,2026-11-23,9,3,33.3,36.0,180,0.891,16.9,0.1,False,1b1f69673be99a07
+Noreste,Monterrey,2026-11-24,8,3,37.5,23.5,157,0.891,14.1,1.7,False,db4a0b267e053bdf
+Noreste,Monterrey,2026-11-25,8,1,12.5,31.5,216,0.882,16.1,0.0,False,9c6b993bfd6c0a8b
+Noreste,Monterrey,2026-11-26,7,1,14.3,26.0,73,0.877,16.0,0.0,False,46be6650e0274767
+Noreste,Monterrey,2026-11-27,12,5,41.7,48.5,270,0.878,15.7,0.0,False,36bd7458784c48e5
+Noreste,Monterrey,2026-11-28,17,1,5.9,54.0,1239,0.885,25.5,0.0,False,0197c5d0a42fa462
+Noreste,Monterrey,2026-11-29,5,1,20.0,36.0,130,0.872,22.7,0.0,False,9647cc00de677490
+Noreste,Monterrey,2026-11-30,5,0,0.0,108.0,329,0.888,18.1,0.0,False,a2816ec8aed75347
+Occidente,Colima,2026-10-01,2,1,50.0,27.0,25,0.9,29.7,7.0,True,e2dd3df48bfecf48
+Occidente,Colima,2026-10-02,2,0,0.0,19.0,14,0.86,29.6,1.7,True,9f55afcdb06e5356
+Occidente,Colima,2026-10-03,9,4,44.4,84.0,406,0.871,29.3,8.3,False,ce3d9e12f2238c70
+Occidente,Colima,2026-10-04,7,3,42.9,41.0,126,0.861,29.4,3.0,False,8885463881475004
+Occidente,Colima,2026-10-05,3,1,33.3,85.0,80,0.873,29.0,9.8,True,9a5158d93f40855a
+Occidente,Colima,2026-10-06,3,2,66.7,9.0,28,0.867,30.1,18.8,True,9aa29eda3eba14e0
+Occidente,Colima,2026-10-07,6,1,16.7,20.5,98,0.878,28.9,6.2,False,6ce5d47afd071ace
+Occidente,Colima,2026-10-08,3,3,100.0,17.0,58,0.873,28.8,15.1,True,e3ce8c87755e49e7
+Occidente,Colima,2026-10-09,6,3,50.0,39.5,84,0.882,28.2,17.3,False,490d20791b7a857a
+Occidente,Colima,2026-10-10,9,6,66.7,28.0,132,0.859,24.0,54.0,False,5bbc6d6066ecbd2d
+Occidente,Colima,2026-10-11,1,1,100.0,11.0,5,0.87,23.8,40.6,True,c80a21d264593d50
+Occidente,Colima,2026-10-12,4,1,25.0,27.5,37,0.815,29.6,0.0,True,80f4a832aa0fb6f0
+Occidente,Colima,2026-10-13,9,6,66.7,20.0,154,0.878,29.7,5.1,False,9dc487ec850e0338
+Occidente,Colima,2026-10-14,6,1,16.7,18.0,114,0.868,30.6,2.2,False,9f4edf8a15d70413
+Occidente,Colima,2026-10-15,5,2,40.0,60.0,188,0.898,29.2,6.5,False,f6ffe75f12310e9c
+Occidente,Colima,2026-10-16,3,3,100.0,16.0,43,0.797,30.1,2.1,True,5c139355ac96d2cb
+Occidente,Colima,2026-10-17,4,1,25.0,51.5,102,0.898,29.3,0.8,True,b070b915f25ba1b6
+Occidente,Colima,2026-10-18,5,2,40.0,37.0,78,0.912,29.8,1.2,False,e9b10d5e26552bb5
+Occidente,Colima,2026-10-19,5,2,40.0,16.0,58,0.9,31.8,2.9,False,01f21014fd8cff2c
+Occidente,Colima,2026-10-20,6,2,33.3,56.0,408,0.917,32.1,0.3,False,8ceb978e3b8dcaa3
+Occidente,Colima,2026-10-21,7,6,85.7,36.0,130,0.894,31.9,1.9,False,f0efbe244645e0a0
+Occidente,Colima,2026-10-22,4,1,25.0,31.5,45,0.872,30.9,2.0,True,7de1b79d30c7e60a
+Occidente,Colima,2026-10-23,4,2,50.0,40.0,119,0.87,30.9,2.8,True,5b1154473e329a75
+Occidente,Colima,2026-10-24,3,1,33.3,8.0,42,0.873,29.9,4.7,True,44964baefc698e8f
+Occidente,Colima,2026-10-25,2,0,0.0,46.5,27,0.92,28.4,0.0,True,f8755e24aa5e08b1
+Occidente,Colima,2026-10-26,6,1,16.7,16.5,73,0.888,30.3,0.8,False,88639da42144b1f5
+Occidente,Colima,2026-10-27,5,1,20.0,40.0,124,0.9,27.4,2.6,False,03b1c8d610c899a7
+Occidente,Colima,2026-10-28,9,1,11.1,42.0,186,0.832,24.8,6.6,False,a8131c39ad933033
+Occidente,Colima,2026-10-29,3,1,33.3,17.0,22,0.883,29.8,0.0,True,9ab410c9ed74504a
+Occidente,Colima,2026-10-30,5,2,40.0,26.0,454,0.924,29.4,0.0,False,145b6d540a856b61
+Occidente,Colima,2026-10-31,8,3,37.5,34.5,545,0.816,29.0,0.0,False,1cbe28cebf525f36
+Occidente,Colima,2026-11-01,2,1,50.0,38.5,19,0.915,28.5,2.0,True,38a9ed83bb079da8
+Occidente,Colima,2026-11-02,10,3,30.0,17.0,155,0.85,30.3,0.0,False,080cfe7683c78882
+Occidente,Colima,2026-11-03,5,0,0.0,43.0,174,0.922,29.8,0.1,False,0cb1021df54dbadc
+Occidente,Colima,2026-11-04,5,4,80.0,26.0,276,0.896,30.1,1.0,False,5a0a5b01b7889906
+Occidente,Colima,2026-11-05,5,1,20.0,49.0,194,0.898,30.0,0.3,False,d27804db19aab7d4
+Occidente,Colima,2026-11-06,2,0,0.0,27.5,18,0.875,30.2,0.0,True,ad687e5509560227
+Occidente,Colima,2026-11-07,3,2,66.7,48.0,266,0.9,29.7,2.2,True,d3104d9378985f71
+Occidente,Colima,2026-11-08,4,2,50.0,49.0,92,0.89,30.2,1.3,True,978cdcf3d58519c9
+Occidente,Colima,2026-11-09,4,0,0.0,47.5,49,0.868,29.6,0.0,True,3486ffebfe8fef7a
+Occidente,Colima,2026-11-10,3,1,33.3,14.0,21,0.94,31.6,0.0,True,8b3cc5a54ca558a2
+Occidente,Colima,2026-11-11,4,2,50.0,41.5,111,0.78,31.0,0.5,True,67f4d42aca9f98d6
+Occidente,Colima,2026-11-12,6,1,16.7,53.5,132,0.865,30.2,0.5,False,6464a65502236945
+Occidente,Colima,2026-11-13,5,3,60.0,17.0,104,0.928,29.8,1.2,False,c534cde15cba3f75
+Occidente,Colima,2026-11-14,5,0,0.0,25.0,137,0.894,29.3,0.0,False,5b23c2fa8be835f6
+Occidente,Colima,2026-11-15,5,0,0.0,42.0,126,0.826,30.1,0.0,False,303d887f42596d37
+Occidente,Colima,2026-11-16,4,3,75.0,29.5,67,0.848,30.0,0.0,True,65557ef92f5bd48e
+Occidente,Colima,2026-11-17,4,3,75.0,37.0,67,0.91,31.1,0.0,True,9f2f66d3ccdd2649
+Occidente,Colima,2026-11-18,4,1,25.0,43.0,81,0.83,28.2,0.0,True,700056978f8ca894
+Occidente,Colima,2026-11-19,7,4,57.1,15.0,68,0.866,32.2,0.0,False,049fc39a8a318bbd
+Occidente,Colima,2026-11-20,9,5,55.6,14.0,71,0.912,31.8,0.0,False,cdccda222e63aeca
+Occidente,Colima,2026-11-21,5,1,20.0,68.0,178,0.894,29.9,0.0,False,a5aa44eeb855b249
+Occidente,Colima,2026-11-22,8,3,37.5,56.5,223,0.866,31.7,0.0,False,a2b370c41a0b9879
+Occidente,Colima,2026-11-23,7,1,14.3,34.0,128,0.889,33.0,0.0,False,adb065bb7a551beb
+Occidente,Colima,2026-11-24,9,3,33.3,15.0,137,0.852,30.4,0.0,False,1feedad76935da56
+Occidente,Colima,2026-11-25,12,7,58.3,43.5,850,0.884,29.8,3.3,False,0812079fc302595b
+Occidente,Colima,2026-11-26,5,2,40.0,19.0,87,0.808,28.3,30.3,False,99a0a7f5b9e030b3
+Occidente,Colima,2026-11-27,7,2,28.6,52.0,960,0.877,20.8,72.9,False,5bae899203f6851c
+Occidente,Colima,2026-11-28,7,0,0.0,19.0,85,0.863,26.9,0.0,False,fa89bb3314761524
+Occidente,Colima,2026-11-29,5,1,20.0,19.0,55,0.892,28.7,0.0,False,3e7f44b09cbd8fb9
+Occidente,Colima,2026-11-30,7,1,14.3,31.0,685,0.843,29.5,0.0,False,9d57270e25736a65
+Occidente,Guadalajara,2026-10-01,7,1,14.3,27.0,74,0.873,25.8,7.3,False,5f543493206de754
+Occidente,Guadalajara,2026-10-02,7,1,14.3,100.0,263,0.884,27.2,1.3,False,68e7144ac75b104d
+Occidente,Guadalajara,2026-10-03,14,4,28.6,32.0,412,0.918,25.5,8.6,False,b0e69e2bc8cdb0c2
+Occidente,Guadalajara,2026-10-04,11,3,27.3,35.0,204,0.904,25.6,12.0,False,25b9da331eb6e0d9
+Occidente,Guadalajara,2026-10-05,9,1,11.1,20.0,168,0.902,26.0,7.2,False,06cf1a29e87a10d6
+Occidente,Guadalajara,2026-10-06,10,0,0.0,22.5,153,0.907,25.8,5.6,False,9324bc87e3baa448
+Occidente,Guadalajara,2026-10-07,12,1,8.3,25.5,187,0.895,26.5,0.4,False,1d97c323bfb787ea
+Occidente,Guadalajara,2026-10-08,9,0,0.0,21.0,137,0.846,26.1,0.4,False,5f8f9faed17d9ec0
+Occidente,Guadalajara,2026-10-09,19,7,36.8,22.0,1220,0.861,20.5,11.6,False,fcf186cab07c8f68
+Occidente,Guadalajara,2026-10-10,8,4,50.0,18.0,137,0.859,19.4,21.3,False,7125a94094c6fa08
+Occidente,Guadalajara,2026-10-11,11,2,18.2,28.0,197,0.865,21.7,8.0,False,136b6c19d13e94b5
+Occidente,Guadalajara,2026-10-12,11,1,9.1,33.0,143,0.875,25.5,9.7,False,3e48d646462cb5a6
+Occidente,Guadalajara,2026-10-13,10,4,40.0,19.0,135,0.871,24.9,12.6,False,2b2c64661e138e71
+Occidente,Guadalajara,2026-10-14,12,1,8.3,28.5,792,0.88,26.2,2.9,False,c0539257fd363cf7
+Occidente,Guadalajara,2026-10-15,6,1,16.7,29.0,113,0.882,25.3,6.0,False,8f9e72e7b9fea793
+Occidente,Guadalajara,2026-10-16,11,2,18.2,24.0,139,0.88,25.2,8.4,False,40b092dd51fdd0b0
+Occidente,Guadalajara,2026-10-17,10,0,0.0,39.5,241,0.87,23.3,1.4,False,b827d56173239869
+Occidente,Guadalajara,2026-10-18,10,0,0.0,7.0,221,0.911,24.2,0.2,False,5b078526fcd042ab
+Occidente,Guadalajara,2026-10-19,13,1,7.7,39.0,336,0.878,26.3,0.3,False,4af6e511cd5a62f4
+Occidente,Guadalajara,2026-10-20,10,1,10.0,15.5,133,0.908,27.7,0.0,False,4d60c53f7817aef3
+Occidente,Guadalajara,2026-10-21,4,2,50.0,26.5,54,0.922,29.3,0.0,True,54a11b4348b9d2bf
+Occidente,Guadalajara,2026-10-22,12,2,16.7,54.5,1136,0.857,29.3,0.2,False,f9cecaf155c70d9f
+Occidente,Guadalajara,2026-10-23,10,3,30.0,16.0,141,0.844,29.0,0.0,False,e8e3b0677c008520
+Occidente,Guadalajara,2026-10-24,9,0,0.0,75.0,518,0.857,27.3,0.0,False,3da10248622ebda8
+Occidente,Guadalajara,2026-10-25,5,0,0.0,23.0,72,0.874,25.5,0.6,False,fe1ad1f5321c5136
+Occidente,Guadalajara,2026-10-26,16,2,12.5,20.5,557,0.906,24.2,0.4,False,ad3c8a8832daec62
+Occidente,Guadalajara,2026-10-27,6,0,0.0,14.5,58,0.895,25.4,4.9,False,f48a5ccb021b7d1b
+Occidente,Guadalajara,2026-10-28,8,1,12.5,21.0,220,0.921,20.3,6.4,False,b268c8375622871e
+Occidente,Guadalajara,2026-10-29,10,0,0.0,19.0,141,0.863,24.9,0.7,False,b28af91f68a2e600
+Occidente,Guadalajara,2026-10-30,9,1,11.1,17.0,112,0.866,26.2,0.0,False,0a6d0a6cbb86f8b4
+Occidente,Guadalajara,2026-10-31,12,3,25.0,29.5,3100,0.904,28.1,0.0,False,6d942efa0a65fc59
+Occidente,Guadalajara,2026-11-01,9,3,33.3,36.0,127,0.897,28.6,0.0,False,3884faafadde6988
+Occidente,Guadalajara,2026-11-02,10,2,20.0,27.5,165,0.858,29.3,0.0,False,a695a07e4d25fe47
+Occidente,Guadalajara,2026-11-03,9,2,22.2,36.0,344,0.882,29.3,0.0,False,fb1802918e778878
+Occidente,Guadalajara,2026-11-04,12,4,33.3,37.0,225,0.888,29.6,0.0,False,dea9604f18983412
+Occidente,Guadalajara,2026-11-05,11,2,18.2,17.0,197,0.844,28.9,0.0,False,0722ccbd121e0b80
+Occidente,Guadalajara,2026-11-06,14,2,14.3,26.5,206,0.913,28.5,0.0,False,a925a8fd3fff0b7c
+Occidente,Guadalajara,2026-11-07,8,2,25.0,30.5,155,0.899,27.8,0.0,False,44522a205754084c
+Occidente,Guadalajara,2026-11-08,6,1,16.7,30.0,132,0.855,27.4,0.4,False,3ea2c4ed62ee0a83
+Occidente,Guadalajara,2026-11-09,7,1,14.3,35.0,137,0.886,26.6,0.1,False,f6a119d3a4402e38
+Occidente,Guadalajara,2026-11-10,14,4,28.6,58.0,313,0.873,27.5,0.0,False,5830c098811d0bf5
+Occidente,Guadalajara,2026-11-11,20,1,5.0,19.5,406,0.871,27.5,0.0,False,25d64f5c57316605
+Occidente,Guadalajara,2026-11-12,11,2,18.2,26.0,178,0.876,22.8,0.9,False,07ecdc2ea79a898f
+Occidente,Guadalajara,2026-11-13,12,0,0.0,22.5,229,0.874,24.9,0.2,False,6ece10abe108aefb
+Occidente,Guadalajara,2026-11-14,7,1,14.3,26.0,242,0.856,26.0,0.0,False,ab1fae0b50c44d2f
+Occidente,Guadalajara,2026-11-15,6,1,16.7,24.5,74,0.888,27.3,0.0,False,05ff0453c86a365b
+Occidente,Guadalajara,2026-11-16,11,0,0.0,22.0,135,0.892,26.4,0.0,False,80facfe3f176d095
+Occidente,Guadalajara,2026-11-17,9,1,11.1,28.0,308,0.864,26.0,0.0,False,666313d7b4f0882b
+Occidente,Guadalajara,2026-11-18,10,1,10.0,31.5,274,0.897,20.9,6.4,False,a05549b8bc083b3d
+Occidente,Guadalajara,2026-11-19,7,1,14.3,21.0,118,0.89,26.4,0.0,False,7d5c348c58e93849
+Occidente,Guadalajara,2026-11-20,11,2,18.2,30.0,236,0.881,26.8,0.0,False,e675897a0d3c943a
+Occidente,Guadalajara,2026-11-21,4,0,0.0,29.5,88,0.918,25.2,0.5,True,b84e00ef629ac966
+Occidente,Guadalajara,2026-11-22,10,0,0.0,27.0,191,0.882,25.5,0.2,False,3ec7475fe65b6faa
+Occidente,Guadalajara,2026-11-23,13,1,7.7,33.0,276,0.874,26.8,0.0,False,fd78ede536a8c04e
+Occidente,Guadalajara,2026-11-24,8,0,0.0,23.0,417,0.929,26.2,0.2,False,bb543a7584a54a01
+Occidente,Guadalajara,2026-11-25,11,1,9.1,24.0,204,0.851,24.7,0.1,False,5067318a6441230e
+Occidente,Guadalajara,2026-11-26,9,5,55.6,36.0,4033,0.888,20.1,20.3,False,1c003892684c5a9b
+Occidente,Guadalajara,2026-11-27,4,4,100.0,16.5,114,0.89,13.6,38.8,True,21426f1ec5018945
+Occidente,Guadalajara,2026-11-28,11,4,36.4,55.0,238,0.889,18.5,0.1,False,c2042a5f04012751
+Occidente,Guadalajara,2026-11-29,6,0,0.0,17.0,63,0.897,21.5,0.0,False,855184028b85d3aa
+Occidente,Guadalajara,2026-11-30,9,0,0.0,107.0,263,0.862,21.1,0.0,False,bbfbd49dbaf99712
