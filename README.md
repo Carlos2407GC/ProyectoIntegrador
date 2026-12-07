@@ -11,6 +11,8 @@ procesados con una arquitectura de medallón **Bronce → Plata → Oro**.
 |---|---|---|
 | E1 · Limpieza estadística y Puerta de Calidad | `e1` | [Ficha técnica](docs/E1/ENTREGA.md) · [Relatoría](docs/relatoria-E1.md) · [Cuaderno](docs/E1/limpieza.ipynb) |
 | E2 · Fuente geoespacial, linaje y ética | `e2` | [Ficha técnica](docs/E2/ENTREGA.md) · [Relatoría](docs/relatoria-E2.md) · [Ética y legalidad](docs/etica-datos.md) · [Mapas](docs/E2/mapas/) · [Rastreo](docs/E2/reportes/ejemplo_rastreo.md) |
+| E3 · Optimización medida y dataset publicado | `e3` | [Ficha técnica](docs/E3/ENTREGA.md) · [Relatoría](docs/relatoria-E3.md) · [Optimización](docs/E3/optimizacion.md) · [Datasheet](docs/E3/datasheet.md) · [Dataset](publicacion/observatorio-clima-urbano-mx/) |
+| E4 · Cierre y Demo Day | `e4` | [Reporte técnico final (PDF)](docs/reporte-final.pdf) · [Guion del pitch](docs/E4/pitch.md) · Tablero: `streamlit run app/observatorio.py` |
 
 ## Ejecución rápida
 
@@ -18,7 +20,7 @@ procesados con una arquitectura de medallón **Bronce → Plata → Oro**.
 pip install -r requirements.txt
 cp .env.example .env          # definir PII_SALT (no se versiona)
 python -m src.pipeline        # Bronce -> Plata -> Oro + linaje + mapas
-python -m pytest -q           # 22 pruebas
+python -m pytest -q           # 27 pruebas
 python -m src.linaje <id>     # rastrear una fila de Oro hasta Bronce
 ```
 
