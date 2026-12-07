@@ -1,0 +1,5 @@
+variable,predictor,prueba,mediana_si_falta,mediana_no_falta,p_valor
+num_comentarios,log_score,Mann-Whitney,3.332,3.367,0.728079482944665
+num_comentarios,upvote_ratio,Mann-Whitney,0.87,0.88,0.2400730522182346
+num_comentarios,longitud_titulo,Mann-Whitney,43.0,41.0,0.8748638966888338
+num_comentarios,ciudad,Chi-cuadrada,,,0.6279600859933534

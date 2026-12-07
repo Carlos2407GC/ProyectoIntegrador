@@ -1,0 +1,5 @@
+variable,predictor,prueba,mediana_si_falta,mediana_no_falta,p_valor
+texto,log_score,Mann-Whitney,3.332,3.367,0.5741142630524927
+texto,upvote_ratio,Mann-Whitney,0.88,0.88,0.4656523112804518
+texto,longitud_titulo,Mann-Whitney,43.0,42.0,0.31618218399144293
+texto,fuente,Chi-cuadrada,,,0.13262659828788712

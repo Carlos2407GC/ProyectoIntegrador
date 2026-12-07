@@ -1,0 +1,141 @@
+{
+  "run_id": "20261207T010028",
+  "bronce": {
+    "api": 1654,
+    "legacy_csv": 1606,
+    "clima_ciudad_dia": 244
+  },
+  "integracion": {
+    "posts_unicos": 2400,
+    "en_ambas_fuentes": 854,
+    "conflictos_valor": 832,
+    "conflictos_por_campo": {
+      "score": 794,
+      "titulo": 18,
+      "num_comentarios": 8,
+      "upvote_ratio": 8,
+      "creado_local": 4
+    },
+    "ciudad_texto_vs_subreddit": 0
+  },
+  "puerta_calidad": {
+    "etapa": "entrada",
+    "esquema": "puerta_entrada",
+    "entrada": 2400,
+    "validos": 2354,
+    "cuarentena": 46,
+    "conservacion_ok": true,
+    "fallos_por_regla": {
+      "upvote_ratio · upvote_ratio fuera de [0, 1]": 13,
+      "score · score fuera de rango [0, 100000]": 7,
+      "score · not_nullable": 7,
+      "creado_local · not_nullable": 6,
+      "creado_local · fecha fuera de la ventana 2026-10-01 a 2026-11-30": 5,
+      "post_id · not_nullable": 3,
+      "num_comentarios · num_comentarios fuera de rango [0, 50000]": 3,
+      "subreddit · subreddit fuera del alcance del proyecto": 2,
+      "ciudad · not_nullable": 1
+    }
+  },
+  "faltantes": {
+    "perfil_pct": {
+      "upvote_ratio": 4.72,
+      "num_comentarios": 1.4,
+      "texto": 4.55,
+      "autor_hash": 2.55,
+      "flair": 15.17
+    },
+    "diagnostico": {
+      "num_comentarios": {
+        "auc_logistica": 0.57,
+        "p_valores": {
+          "log_score": 0.7281,
+          "upvote_ratio": 0.2401,
+          "longitud_titulo": 0.8749,
+          "ciudad": 0.628
+        }
+      },
+      "upvote_ratio": {
+        "auc_logistica": 0.978,
+        "p_valores": {
+          "log_score": 0.0,
+          "longitud_titulo": 0.5148,
+          "fuente": 0.0
+        }
+      },
+      "texto": {
+        "auc_logistica": 0.547,
+        "p_valores": {
+          "log_score": 0.5741,
+          "upvote_ratio": 0.4657,
+          "longitud_titulo": 0.3162,
+          "fuente": 0.1326
+        }
+      }
+    },
+    "imputados": {
+      "num_comentarios": 33,
+      "upvote_ratio": 111,
+      "texto_eliminado_marcado": 107
+    }
+  },
+  "atipicos": {
+    "iqr_log_score": 53,
+    "z_robusto_comentarios": 39,
+    "isolation_forest": 71,
+    "coinciden_3_metodos": 34,
+    "limites": {
+      "iqr_log_score": [
+        0.5,
+        600.4
+      ],
+      "winsor_p1_p99": [
+        2.0,
+        1197.9299999999962
+      ]
+    }
+  },
+  "reduccion": {
+    "seleccion": {
+      "baja_varianza": [],
+      "pares_correlacionados": [
+        [
+          "score",
+          "score_winsor",
+          1.0
+        ],
+        [
+          "score",
+          "num_comentarios",
+          0.907
+        ],
+        [
+          "score_winsor",
+          "num_comentarios",
+          0.907
+        ],
+        [
+          "temp_max_c",
+          "temp_max_suavizada",
+          0.955
+        ]
+      ]
+    },
+    "agregacion": "2354 posts -> 244 filas ciudad-día"
+  },
+  "plata": {
+    "filas": 2354,
+    "columnas": 43
+  },
+  "oro": {
+    "ciudad_dia": 244,
+    "ciudad_semana": 40,
+    "muestra_estratificada": 707,
+    "spearman_pct_posts_clima": {
+      "temp_max_c": 0.249,
+      "lluvia_mm": 0.368,
+      "pct_posts_clima": 1.0
+    }
+  },
+  "duracion_s": 2.14
+}
